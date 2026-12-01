@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f2">
+<title>OS 冠军支持列表 · CHAMPION SUPPORT</title>
+<meta name="description" content="按位置分组整理的英雄联盟英雄支持清单，支持搜索、标签筛选与暗色模式。">
+<style>
+:root{
+  --bg:#f4f3ef;
+  --panel:#ffffff;
+  --panel-2:#faf9f6;
+  --ink:#1a1b1e;
+  --ink-2:#5c6068;
+  --ink-3:#8e929a;
+  --line:rgba(20,22,26,.09);
+  --line-2:rgba(20,22,26,.16);
+  --accent:#c0392b;
+  --accent-soft:rgba(192,57,43,.10);
+  --shadow:0 1px 2px rgba(20,22,26,.05),0 8px 24px -12px rgba(20,22,26,.16);
+  --shadow-lg:0 24px 64px -24px rgba(20,22,26,.34);
+  --r-xs:6px; --r-sm:8px; --r-md:12px; --r-lg:18px;
+  --chrome:64px;
+  --ease:180ms cubic-bezier(.4,0,.2,1);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#101114;
+  --panel:#181a1f;
+  --panel-2:#1e2026;
+  --ink:#e9eaee;
+  --ink-2:#a2a7b0;
+  --ink-3:#71767f;
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.15);
+  --accent:#e0665a;
+  --accent-soft:rgba(224,102,90,.13);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.7);
+  --shadow-lg:0 30px 70px -30px rgba(0,0,0,.85);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font);font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  transition:background var(--ease),color var(--ease);
+}
+button,input{font-family:inherit;font-size:inherit;color:inherit}
+button{background:none;border:none;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+::selection{background:var(--accent-soft);color:var(--accent)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ============ 顶栏 ============ */
+.site-head{
+  position:sticky;top:0;z-index:40;height:var(--chrome);
+  display:flex;align-items:center;gap:14px;
+  padding:0 clamp(16px,3vw,40px);
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:saturate(160%) blur(14px);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{
+  width:30px;height:30px;border-radius:9px;flex-shrink:0;
+  display:grid;place-items:center;
+  background:var(--accent);color:#fff;
+  font-size:12px;font-weight:800;letter-spacing:-.03em;
+  box-shadow:0 2px 8px -2px color-mix(in srgb,var(--accent) 60%,transparent);
+}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-txt b{font-size:14.5px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.brand-txt small{font-size:10.5px;color:var(--ink-3);letter-spacing:.14em;text-transform:uppercase}
+.head-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.pill-count{
+  display:inline-flex;align-items:baseline;gap:5px;
+  height:30px;padding:0 12px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);
+  border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);
+  font-size:12px;font-weight:500;white-space:nowrap;
+}
+.pill-count b{font-size:15px;font-weight:750;font-variant-numeric:tabular-nums}
+.icon-btn{
+  width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
+  color:var(--ink-2);border:1px solid var(--line);
+  transition:all var(--ease);
+}
+.icon-btn:hover{color:var(--ink);border-color:var(--line-2);background:var(--panel)}
+.icon-btn svg{width:15px;height:15px}
+html[data-theme="dark"] .ico-sun{display:none}
+html:not([data-theme="dark"]) .ico-moon{display:none}
+
+/* ============ 主区 ============ */
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+
+.hero{padding:clamp(38px,6vw,64px) 0 26px}
+.hero h1{
+  margin:0 0 10px;
+  font-size:clamp(28px,4.6vw,46px);
+  font-weight:700;letter-spacing:-.035em;line-height:1.1;
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+}
+.hero h1 .h1-num{
+  color:var(--accent);font-variant-numeric:tabular-nums;
+  font-size:clamp(30px,4.8vw,48px);font-weight:800;letter-spacing:-.05em;
+}
+.hero h1 .h1-unit{
+  font-size:13px;font-weight:500;color:var(--ink-3);
+  letter-spacing:.02em;align-self:center;
+}
+.jump{
+  display:flex;gap:6px;flex-wrap:wrap;margin-top:20px;
+}
+.jump a{
+  display:inline-flex;align-items:center;gap:6px;
+  height:30px;padding:0 11px;border-radius:999px;
+  border:1px solid var(--line);background:var(--panel);
+  color:var(--ink-2);font-size:12.5px;text-decoration:none;
+  transition:all var(--ease);
+}
+.jump a:hover{border-color:var(--line-2);color:var(--ink);transform:translateY(-1px)}
+.jump a b{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:700}
+.hero p{margin:0;color:var(--ink-2);font-size:14px;max-width:640px}
+.hero .meta{
+  display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;
+  font-size:12px;color:var(--ink-3);
+}
+.hero .meta span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5}
+
+/* ============ 工具条 ============ */
+.toolbar{
+  position:sticky;top:var(--chrome);z-index:30;
+  padding:12px 0 14px;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:saturate(160%) blur(12px);
+  -webkit-backdrop-filter:saturate(160%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.toolbar-in{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.search{position:relative;flex:1 1 240px;max-width:340px}
+.search svg{
+  position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  width:15px;height:15px;color:var(--ink-3);pointer-events:none;
+}
+.search input{
+  width:100%;height:38px;padding:0 36px 0 35px;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;color:var(--ink);font-size:13.5px;
+  transition:border-color var(--ease),box-shadow var(--ease);
+}
+.search input::placeholder{color:var(--ink-3)}
+.search input:focus{
+  outline:none;border-color:var(--line-2);
+  box-shadow:0 0 0 3px var(--accent-soft);
+}
+.search .clear{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  width:24px;height:24px;border-radius:6px;display:none;place-items:center;
+  color:var(--ink-3);
+}
+.search .clear:hover{color:var(--ink);background:var(--panel-2)}
+.search.has-val .clear{display:grid}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{
+  height:30px;padding:0 11px;border-radius:999px;
+  border:1px solid var(--line);background:var(--panel);
+  color:var(--ink-2);font-size:12.5px;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:5px;
+  transition:all var(--ease);
+}
+.chip:hover{border-color:var(--line-2);color:var(--ink)}
+.chip i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.55}
+.chip[aria-pressed="true"]{
+  background:var(--ink);border-color:var(--ink);color:var(--bg);
+}
+.chip[aria-pressed="true"] i{opacity:.85}
+.chip b{font-weight:600;font-variant-numeric:tabular-nums;opacity:.7;font-size:11.5px}
+
+/* ============ 位置区块 ============ */
+.board{padding-bottom:40px}
+.pos{
+  display:grid;grid-template-columns:132px minmax(0,1fr);
+  gap:clamp(16px,3vw,32px);
+  padding:clamp(26px,4vw,44px) 0;
+  border-top:1px solid var(--line);
+  scroll-margin-top:calc(var(--chrome) + 74px);
+}
+.pos:first-child{border-top:none}
+.pos-head{position:sticky;top:calc(var(--chrome) + 62px);align-self:start}
+.pos-name{
+  display:flex;align-items:baseline;gap:9px;
+  font-size:clamp(20px,2.4vw,26px);font-weight:700;letter-spacing:-.03em;
+}
+.pos-name span{
+  font-size:clamp(24px,3vw,34px);font-weight:800;color:var(--accent);
+  font-variant-numeric:tabular-nums;letter-spacing:-.04em;
+}
+.pos-en{
+  font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-3);margin-top:2px;font-weight:600;
+}
+.wip{
+  margin-top:14px;display:inline-flex;align-items:center;gap:7px;
+  padding:4px 9px 4px 6px;border-radius:8px;
+  border:1px dashed var(--line-2);color:var(--ink-3);font-size:11px;
+}
+.wip b{
+  font-size:10px;font-weight:800;letter-spacing:.06em;
+  color:#fff;background:#d99a2b;border-radius:4px;padding:1px 5px;
+}
+
+/* ============ 英雄卡 ============ */
+.grid{
+  display:grid;gap:clamp(8px,1.1vw,14px);
+  grid-template-columns:repeat(auto-fill,minmax(104px,1fr));
+}
+.champ{
+  position:relative;display:flex;flex-direction:column;gap:6px;
+  text-align:left;width:100%;padding:0;border-radius:var(--r-md);
+  transition:transform var(--ease);
+}
+.champ:hover{transform:translateY(-3px)}
+.champ-img{
+  position:relative;display:block;width:100%;aspect-ratio:1/1;
+  border-radius:var(--r-md);overflow:hidden;
+  background:var(--panel-2);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  transition:border-color var(--ease),box-shadow var(--ease);
+}
+.champ:hover .champ-img{border-color:var(--line-2);box-shadow:var(--shadow-lg)}
+.champ-img img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform 320ms cubic-bezier(.2,.7,.3,1);
+}
+.champ:hover .champ-img img{transform:scale(1.06)}
+.champ-img::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(0,0,0,.34),transparent 46%);
+}
+.role-tag{
+  position:absolute;left:5px;top:5px;z-index:2;
+  padding:1px 5px;border-radius:4px;
+  font-size:9.5px;font-weight:600;letter-spacing:.02em;
+  color:#fff;background:rgba(12,14,18,.62);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.16);
+}
+.champ-name{
+  display:block;font-size:12.5px;font-weight:600;letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  padding:0 1px;
+}
+.champ-tags{display:flex;gap:3px;flex-wrap:wrap;padding:0 1px}
+.tag{
+  font-size:9px;line-height:1.5;font-weight:650;
+  padding:0 4px;border-radius:3px;
+  letter-spacing:.01em;white-space:nowrap;
+  border:1px solid transparent;
+}
+.tag[data-t="官方"]{color:#c0392b;background:rgba(192,57,43,.10);border-color:rgba(192,57,43,.20)}
+.tag[data-t="MIKU"]{color:#1a9a94;background:rgba(26,154,148,.10);border-color:rgba(26,154,148,.22)}
+.tag[data-t="X"]{color:#b8821c;background:rgba(184,130,28,.11);border-color:rgba(184,130,28,.22)}
+.tag[data-t="常规"]{color:#3f8a5c;background:rgba(63,138,92,.11);border-color:rgba(63,138,92,.22)}
+.tag[data-t="RE"]{color:#5b6f8c;background:rgba(91,111,140,.11);border-color:rgba(91,111,140,.22)}
+.tag[data-t="SP"]{color:#7a5aa8;background:rgba(122,90,168,.11);border-color:rgba(122,90,168,.22)}
+html[data-theme="dark"] .tag[data-t="官方"]{color:#ef7d70;background:rgba(239,125,112,.13);border-color:rgba(239,125,112,.24)}
+html[data-theme="dark"] .tag[data-t="MIKU"]{color:#4fd0c8;background:rgba(79,208,200,.12);border-color:rgba(79,208,200,.24)}
+html[data-theme="dark"] .tag[data-t="X"]{color:#e0b055;background:rgba(224,176,85,.12);border-color:rgba(224,176,85,.24)}
+html[data-theme="dark"] .tag[data-t="常规"]{color:#6cc08a;background:rgba(108,192,138,.12);border-color:rgba(108,192,138,.24)}
+html[data-theme="dark"] .tag[data-t="RE"]{color:#8fa6c4;background:rgba(143,166,196,.12);border-color:rgba(143,166,196,.24)}
+html[data-theme="dark"] .tag[data-t="SP"]{color:#a98cd8;background:rgba(169,140,216,.13);border-color:rgba(169,140,216,.24)}
+
+.empty{
+  grid-column:1/-1;padding:56px 0;text-align:center;color:var(--ink-3);
+}
+.empty b{display:block;color:var(--ink-2);font-weight:600;margin-bottom:4px;font-size:14px}
+.empty small{font-size:12.5px}
+
+/* ============ 页脚 ============ */
+.site-foot{
+  border-top:1px solid var(--line);
+  padding:26px 0 48px;
+  display:flex;flex-wrap:wrap;gap:8px 20px;
+  color:var(--ink-3);font-size:11.5px;
+}
+.site-foot .right{margin-left:auto;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+
+/* ============ 详情弹层 ============ */
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.modal-bd{
+  position:absolute;inset:0;background:rgba(10,11,14,.5);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  animation:fade 200ms ease both;
+}
+.modal-card{
+  position:relative;width:min(380px,100%);
+  background:var(--panel);border:1px solid var(--line-2);
+  border-radius:var(--r-lg);box-shadow:var(--shadow-lg);
+  padding:22px;animation:pop 220ms cubic-bezier(.2,.8,.3,1) both;
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.modal-body{display:flex;gap:16px;align-items:center}
+.modal-body img{
+  width:96px;height:96px;border-radius:var(--r-md);flex-shrink:0;
+  border:1px solid var(--line);object-fit:cover;background:var(--panel-2);
+}
+.modal-info{min-width:0}
+.modal-info h3{margin:0;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.modal-info .sub{color:var(--ink-3);font-size:12px;margin-top:1px}
+.modal-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.modal-tags .tag{font-size:10.5px;padding:1px 6px;border-radius:4px}
+.modal-tags .tag.role{color:var(--ink-2);background:var(--panel-2);border-color:var(--line)}
+.modal-close{
+  position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:8px;
+  display:grid;place-items:center;color:var(--ink-3);
+}
+.modal-close:hover{color:var(--ink);background:var(--panel-2)}
+.modal-note{
+  margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--ink-3);
+}
+
+/* ============ 响应式 ============ */
+@media (max-width:860px){
+  .pos{grid-template-columns:1fr;gap:14px}
+  .pos-head{position:static;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .pos-name{font-size:21px}
+  .pos-name span{font-size:26px}
+  .pos-en{margin:0}
+  .wip{margin:0 0 0 auto}
+  .filters{margin-left:0;width:100%}
+  .search{max-width:none}
+}
+@media (max-width:520px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+  .champ-name{font-size:11.5px}
+  .role-tag{font-size:9px;padding:0 4px}
+  .brand-txt small{display:none}
+  .pill-count{height:28px;padding:0 9px}
+  .hero .meta{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  .champ:hover{transform:none}
+  .champ:hover .champ-img img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">OS</span>
+    <span class="brand-txt">
+      <b>冠军支持列表</b>
+      <small>Champion Support</small>
+    </span>
+  </div>
+  <div class="head-right">
+    <span class="pill-count">共计 <b id="totalCount">0</b> 位</span>
+    <button class="icon-btn" id="themeBtn" aria-label="切换深浅模式" title="切换深浅模式">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+      </svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M21 13a8.4 8.4 0 0 1-9.9-9.8A8.5 8.5 0 1 0 21 13z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>OS 冠军支持列表 <span class="h1-num" id="heroNum">0</span><span class="h1-unit">位英雄</span></h1>
+    <p>按上单、中单、打野、下路、辅助五个位置整理的英雄支持清单，含支持来源标签。搜索支持英雄名、称号与拼音首字母。</p>
+    <nav class="jump" id="jump" aria-label="跳转到位置"></nav>
+    <div class="meta">
+      <span>更新于 <time id="updDate">—</time></span>
+      <span class="dot"></span>
+      <span>共 5 个位置</span>
+      <span class="dot"></span>
+      <span>图源：腾讯英雄联盟官方英雄库</span>
+    </div>
+  </section>
+</div>
+
+<div class="toolbar">
+  <div class="wrap toolbar-in">
+    <div class="search" id="searchWrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>
+      </svg>
+      <label class="sr-only" for="q">搜索英雄</label>
+      <input id="q" type="search" placeholder="搜索英雄 / 称号 / 拼音" autocomplete="off" spellcheck="false">
+      <button class="clear" id="clearBtn" aria-label="清空搜索">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:13px;height:13px">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="按支持标签筛选"></div>
+  </div>
+</div>
+
+<main class="wrap board" id="board"></main>
+
+<div class="wrap">
+  <footer class="site-foot">
+    <span>英雄图标与名称版权归 Riot Games / 腾讯所有，本页仅作支持情况整理展示。</span>
+    <span class="right">Powered by OS Core</span>
+  </footer>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-bd" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mName">
+    <button class="modal-close" data-close aria-label="关闭">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:15px;height:15px">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+    <div class="modal-body">
+      <img id="mImg" src="" alt="">
+      <div class="modal-info">
+        <h3 id="mName">—</h3>
+        <div class="sub" id="mSub">—</div>
+        <div class="modal-tags" id="mTags"></div>
+      </div>
+    </div>
+    <p class="modal-note" id="mNote">—</p>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var DATA = window.OS_DATA || { positions: [] };
+  var CDN = "https://game.gtimg.cn/images/lol/act/img/champion/";
+  var ALL_TAGS = ["官方", "MIKU", "X", "常规", "RE", "SP"];
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var board = $("#board");
+  var qInput = $("#q");
+  var searchWrap = $("#searchWrap");
+  var filtersEl = $("#filters");
+  var modal = $("#modal");
+
+  /* ---------- 扁平化 + 统计 ---------- */
+  var all = [];
+  DATA.positions.forEach(function (p) {
+    p.champions.forEach(function (c) {
+      c._pos = p.pos;
+      c._posEn = p.en;
+      all.push(c);
+    });
+  });
+
+  var tagCount = {};
+  ALL_TAGS.forEach(function (t) { tagCount[t] = 0; });
+  all.forEach(function (c) {
+    c.tags.forEach(function (t) { if (tagCount[t] != null) tagCount[t]++; });
+  });
+
+  $("#totalCount").textContent = all.length;
+  $("#heroNum").textContent = all.length;
+  $("#updDate").textContent = DATA.updated || "—";
+
+  /* ---------- 位置跳转 ---------- */
+  (function buildJump() {
+    var jump = $("#jump");
+    DATA.positions.forEach(function (p, i) {
+      var a = document.createElement("a");
+      a.href = "#pos-" + i;
+      a.innerHTML = p.pos + " <b>" + p.champions.length + "</b>";
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        activeTag = "全部";
+        qInput.value = "";
+        searchWrap.classList.remove("has-val");
+        Array.prototype.forEach.call(filtersEl.children, function (el) {
+          el.setAttribute("aria-pressed", el.dataset.tag === "全部" ? "true" : "false");
+        });
+        render();
+        var target = document.getElementById("pos-" + i);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      jump.appendChild(a);
+    });
+  })();
+
+  /* ---------- 主题 ---------- */
+  var root = document.documentElement;
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem("os-theme"); } catch (e) {}
+  if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.setAttribute("data-theme", "dark");
+  }
+  $("#themeBtn").addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("os-theme", next); } catch (e) {}
+  });
+
+  /* ---------- 筛选按钮 ---------- */
+  var activeTag = "全部";
+
+  function buildFilters() {
+    var frag = document.createDocumentFragment();
+    var list = ["全部"].concat(ALL_TAGS);
+    list.forEach(function (t) {
+      var b = document.createElement("button");
+      b.className = "chip";
+      b.type = "button";
+      b.setAttribute("aria-pressed", t === activeTag ? "true" : "false");
+      b.dataset.tag = t;
+      if (t !== "全部") b.innerHTML = '<i></i>' + t + " <b>" + (tagCount[t] || 0) + "</b>";
+      else b.innerHTML = "全部 <b>" + all.length + "</b>";
+      b.addEventListener("click", function () {
+        activeTag = t;
+        Array.prototype.forEach.call(filtersEl.children, function (el) {
+          el.setAttribute("aria-pressed", el.dataset.tag === t ? "true" : "false");
+        });
+        render();
+      });
+      frag.appendChild(b);
+    });
+    filtersEl.appendChild(frag);
+  }
+
+  /* ---------- 渲染 ---------- */
+  function match(c, q) {
+    if (!q) return true;
+    var hay = (c.name + "|" + c.title + "|" + c.alias + "|" + (c.kw || "") + "|" + c.role + "|" + c._pos).toLowerCase();
+    return hay.indexOf(q) !== -1;
+  }
+
+  function champNode(c) {
+    var btn = document.createElement("button");
+    btn.className = "champ";
+    btn.type = "button";
+    btn.dataset.alias = c.alias;
+
+    var tags = c.tags.map(function (t) {
+      return '<span class="tag" data-t="' + t + '">' + t + "</span>";
+    }).join("");
+
+    btn.innerHTML =
+      '<span class="champ-img">' +
+        '<img loading="lazy" alt="' + c.name + '" src="' + CDN + c.alias + '.png">' +
+        (c.role ? '<span class="role-tag">' + c.role + "</span>" : "") +
+      "</span>" +
+      '<span class="champ-name">' + c.name + "</span>" +
+      '<span class="champ-tags">' + tags + "</span>";
+
+    var img = btn.querySelector("img");
+    img.addEventListener("error", function () {
+      if (img.dataset.fb) { img.style.opacity = ".25"; return; }
+      img.dataset.fb = "1";
+      img.src = "https://ddragon.leagueoflegends.com/cdn/15.1.1/img/champion/" + c.alias + ".png";
+    });
+
+    btn.addEventListener("click", function () { openModal(c); });
+    return btn;
+  }
+
+  function render() {
+    var q = qInput.value.trim().toLowerCase();
+    board.innerHTML = "";
+    var shownTotal = 0;
+
+    DATA.positions.forEach(function (p, pi) {
+      var list = p.champions.filter(function (c) {
+        if (activeTag !== "全部" && c.tags.indexOf(activeTag) === -1) return false;
+        return match(c, q);
+      });
+      if (!list.length) return;
+      shownTotal += list.length;
+
+      var sec = document.createElement("section");
+      sec.className = "pos";
+      sec.id = "pos-" + pi;
+
+      var head = document.createElement("div");
+      head.className = "pos-head";
+      head.innerHTML =
+        '<div class="pos-name">' + p.pos + "<span>" + list.length + "</span></div>" +
+        '<div class="pos-en">' + p.en + " · " + list.length + " champs</div>" +
+        (p.wip ? '<div class="wip" title="施工中的英雄，图源待补"><b>WIP</b>' + p.wip + " 位在研</div>" : "");
+
+      var grid = document.createElement("div");
+      grid.className = "grid";
+      list.forEach(function (c) { grid.appendChild(champNode(c)); });
+
+      sec.appendChild(head);
+      sec.appendChild(grid);
+      board.appendChild(sec);
+    });
+
+    if (!shownTotal) {
+      var e = document.createElement("div");
+      e.className = "empty";
+      e.innerHTML = "<b>没有匹配的英雄</b><small>换个关键词，或点「全部」重置筛选。</small>";
+      board.appendChild(e);
+    }
+  }
+
+  /* ---------- 弹层 ---------- */
+  var lastFocus = null;
+
+  function openModal(c) {
+    $("#mImg").src = CDN + c.alias + ".png";
+    $("#mImg").alt = c.name;
+    $("#mName").textContent = c.name;
+    $("#mSub").textContent = c.title + " · " + c._pos + " / " + c._posEn;
+    $("#mTags").innerHTML =
+      (c.roles || []).map(function (r) { return '<span class="tag role">' + r + "</span>"; }).join("") +
+      c.tags.map(function (t) { return '<span class="tag" data-t="' + t + '">' + t + "</span>"; }).join("");
+    $("#mNote").textContent = "支持标签：" + c.tags.join(" / ") + "　·　定位：" + (c.roles || []).join(" / ");
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    $(".modal-close", modal).focus();
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    if (lastFocus) lastFocus.focus();
+  }
+
+  modal.addEventListener("click", function (e) {
+    if (e.target.hasAttribute("data-close")) closeModal();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !modal.hidden) closeModal();
+    if (e.key === "/" && document.activeElement !== qInput) {
+      e.preventDefault(); qInput.focus();
+    }
+  });
+
+  /* ---------- 搜索交互 ---------- */
+  var timer;
+  qInput.addEventListener("input", function () {
+    searchWrap.classList.toggle("has-val", !!qInput.value);
+    clearTimeout(timer);
+    timer = setTimeout(render, 90);
+  });
+  $("#clearBtn").addEventListener("click", function () {
+    qInput.value = "";
+    searchWrap.classList.remove("has-val");
+    render();
+    qInput.focus();
+  });
+
+  buildFilters();
+  render();
+})();
+</script>
+</body>
+</html>
