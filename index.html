@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f5f2">
-<title>OS 冠军支持列表 · CHAMPION SUPPORT</title>
+<title>OS 英雄支持列表 · HERO SUPPORT</title>
 <meta name="description" content="按位置分组整理的英雄联盟英雄支持清单，支持搜索、标签筛选与暗色模式。">
 <style>
 :root{
@@ -123,7 +123,14 @@ html:not([data-theme="dark"]) .ico-moon{display:none}
 }
 .jump a:hover{border-color:var(--line-2);color:var(--ink);transform:translateY(-1px)}
 .jump a b{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:700}
-.hero p{margin:0;color:var(--ink-2);font-size:14px;max-width:640px}
+.hero-note{
+  margin:0;color:var(--ink-2);font-size:13.5px;max-width:640px;
+  display:flex;align-items:center;gap:9px;line-height:1.7;
+}
+.hero-note::before{
+  content:"";width:3px;height:15px;border-radius:2px;flex-shrink:0;
+  background:var(--accent);opacity:.75;
+}
 .hero .meta{
   display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;
   font-size:12px;color:var(--ink-3);
@@ -203,20 +210,12 @@ html:not([data-theme="dark"]) .ico-moon{display:none}
   font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
   color:var(--ink-3);margin-top:2px;font-weight:600;
 }
-.wip{
-  margin-top:14px;display:inline-flex;align-items:center;gap:7px;
-  padding:4px 9px 4px 6px;border-radius:8px;
-  border:1px dashed var(--line-2);color:var(--ink-3);font-size:11px;
-}
-.wip b{
-  font-size:10px;font-weight:800;letter-spacing:.06em;
-  color:#fff;background:#d99a2b;border-radius:4px;padding:1px 5px;
-}
 
 /* ============ 英雄卡 ============ */
 .grid{
-  display:grid;gap:clamp(8px,1.1vw,14px);
-  grid-template-columns:repeat(auto-fill,minmax(104px,1fr));
+  display:grid;gap:clamp(10px,1.2vw,16px);
+  grid-template-columns:repeat(auto-fill,minmax(112px,1fr));
+  align-items:start;
 }
 .champ{
   position:relative;display:flex;flex-direction:column;gap:6px;
@@ -251,29 +250,29 @@ html:not([data-theme="dark"]) .ico-moon{display:none}
   border:1px solid rgba(255,255,255,.16);
 }
 .champ-name{
-  display:block;font-size:12.5px;font-weight:600;letter-spacing:-.01em;
+  display:block;font-size:13.5px;font-weight:600;letter-spacing:-.01em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   padding:0 1px;
 }
-.champ-tags{display:flex;gap:3px;flex-wrap:wrap;padding:0 1px}
+.champ-tags{display:flex;gap:4px;flex-wrap:wrap;padding:0 1px}
 .tag{
-  font-size:9px;line-height:1.5;font-weight:650;
-  padding:0 4px;border-radius:3px;
+  font-size:11px;line-height:1.8;font-weight:650;
+  padding:0 7px;border-radius:5px;
   letter-spacing:.01em;white-space:nowrap;
   border:1px solid transparent;
 }
 .tag[data-t="官方"]{color:#c0392b;background:rgba(192,57,43,.10);border-color:rgba(192,57,43,.20)}
 .tag[data-t="MIKU"]{color:#1a9a94;background:rgba(26,154,148,.10);border-color:rgba(26,154,148,.22)}
 .tag[data-t="X"]{color:#b8821c;background:rgba(184,130,28,.11);border-color:rgba(184,130,28,.22)}
-.tag[data-t="常规"]{color:#3f8a5c;background:rgba(63,138,92,.11);border-color:rgba(63,138,92,.22)}
 .tag[data-t="RE"]{color:#5b6f8c;background:rgba(91,111,140,.11);border-color:rgba(91,111,140,.22)}
 .tag[data-t="SP"]{color:#7a5aa8;background:rgba(122,90,168,.11);border-color:rgba(122,90,168,.22)}
+.tag[data-t="ARDENT"]{color:#c33d70;background:rgba(195,61,112,.10);border-color:rgba(195,61,112,.22)}
 html[data-theme="dark"] .tag[data-t="官方"]{color:#ef7d70;background:rgba(239,125,112,.13);border-color:rgba(239,125,112,.24)}
 html[data-theme="dark"] .tag[data-t="MIKU"]{color:#4fd0c8;background:rgba(79,208,200,.12);border-color:rgba(79,208,200,.24)}
 html[data-theme="dark"] .tag[data-t="X"]{color:#e0b055;background:rgba(224,176,85,.12);border-color:rgba(224,176,85,.24)}
-html[data-theme="dark"] .tag[data-t="常规"]{color:#6cc08a;background:rgba(108,192,138,.12);border-color:rgba(108,192,138,.24)}
 html[data-theme="dark"] .tag[data-t="RE"]{color:#8fa6c4;background:rgba(143,166,196,.12);border-color:rgba(143,166,196,.24)}
 html[data-theme="dark"] .tag[data-t="SP"]{color:#a98cd8;background:rgba(169,140,216,.13);border-color:rgba(169,140,216,.24)}
+html[data-theme="dark"] .tag[data-t="ARDENT"]{color:#f07ba6;background:rgba(240,123,166,.13);border-color:rgba(240,123,166,.24)}
 
 .empty{
   grid-column:1/-1;padding:56px 0;text-align:center;color:var(--ink-3);
@@ -314,18 +313,18 @@ html[data-theme="dark"] .tag[data-t="SP"]{color:#a98cd8;background:rgba(169,140,
 }
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
-.modal-banner{position:relative;height:94px;overflow:hidden;background:var(--panel-2)}
+.modal-banner{position:relative;height:112px;overflow:hidden;background:var(--panel-2)}
 .modal-banner img{
   width:100%;height:100%;object-fit:cover;
   transform:scale(1.22);filter:saturate(1.06);
 }
 .modal-banner::after{
   content:"";position:absolute;top:0;left:0;right:0;bottom:0;
-  background:linear-gradient(to bottom,rgba(8,9,12,.34) 0%,rgba(8,9,12,.06) 42%,var(--panel) 99%);
+  background:linear-gradient(to bottom,rgba(8,9,12,.44) 0%,rgba(8,9,12,.08) 40%,var(--panel) 94%);
 }
 .modal-icon{
-  position:absolute;left:20px;top:56px;z-index:2;
-  width:74px;height:74px;border-radius:15px;object-fit:cover;
+  position:absolute;left:20px;top:62px;z-index:2;
+  width:76px;height:76px;border-radius:15px;object-fit:cover;
   border:3px solid var(--panel);background:var(--panel);
   box-shadow:0 12px 30px -12px rgba(0,0,0,.65);
 }
@@ -338,9 +337,13 @@ html[data-theme="dark"] .tag[data-t="SP"]{color:#a98cd8;background:rgba(169,140,
   transition:background var(--ease);
 }
 .modal-close:hover{background:rgba(12,14,18,.72)}
-.modal-box{padding:46px 20px 18px}
+.modal-box{padding:56px 20px 20px}
 .modal-top{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
-.modal-top h3{margin:0;font-size:21px;font-weight:750;letter-spacing:-.02em}
+.modal-top h3{
+  margin:0;font-size:22px;font-weight:750;letter-spacing:-.02em;
+  color:var(--ink);
+}
+html[data-theme="dark"] .modal-top h3{color:#ffffff}
 .modal-pos{
   font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
   color:var(--ink-3);font-weight:650;
@@ -355,6 +358,114 @@ html[data-theme="dark"] .tag[data-t="SP"]{color:#a98cd8;background:rgba(169,140,
 .modal-chips .tag{font-size:10.5px;padding:1px 7px;border-radius:5px}
 .modal-chips .tag.role{color:var(--ink-2);background:var(--panel-2);border-color:var(--line)}
 
+/* ============ 文件下载 ============ */
+.dl-trigger{
+  display:inline-flex;align-items:center;gap:6px;
+  height:32px;padding:0 12px;border-radius:9px;
+  border:1px solid var(--line);background:var(--panel);
+  color:var(--ink-2);font-size:12.5px;font-weight:550;
+  white-space:nowrap;transition:all var(--ease);
+}
+.dl-trigger:hover{color:var(--ink);border-color:var(--line-2);transform:translateY(-1px)}
+.dl-trigger:active{transform:none}
+.dl-trigger svg{width:15px;height:15px}
+.dl-trigger[aria-expanded="true"]{
+  border-color:color-mix(in srgb,var(--accent) 34%,transparent);
+  color:var(--accent);background:var(--accent-soft);
+}
+
+.dl{
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  width:100%;height:100%;z-index:90;
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:clamp(20px,9vh,96px) 18px 18px;
+}
+.dl[hidden]{display:none!important}
+.dl-bd{
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background:rgba(10,11,14,.52);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  animation:fade 200ms ease both;
+}
+.dl-card{
+  position:relative;width:min(560px,100%);
+  background:var(--panel);border:1px solid var(--line-2);
+  border-radius:20px;box-shadow:var(--shadow-lg);
+  overflow:hidden;
+  animation:pop 240ms cubic-bezier(.2,.8,.3,1) both;
+}
+.dl-head{
+  display:flex;align-items:center;gap:11px;
+  padding:15px 16px;border-bottom:1px solid var(--line);
+}
+.dl-ico{
+  width:34px;height:34px;border-radius:10px;flex-shrink:0;
+  display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent);
+  border:1px solid color-mix(in srgb,var(--accent) 26%,transparent);
+}
+.dl-ico svg{width:17px;height:17px}
+.dl-title{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.dl-title b{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.dl-title small{font-size:10.5px;color:var(--ink-3);letter-spacing:.13em;text-transform:uppercase;font-weight:600}
+.dl-close{
+  margin-left:auto;width:30px;height:30px;border-radius:9px;flex-shrink:0;
+  display:grid;place-items:center;color:var(--ink-3);
+  transition:all var(--ease);
+}
+.dl-close:hover{color:var(--ink);background:var(--panel-2)}
+.dl-close svg{width:15px;height:15px}
+.dl-body{
+  padding:12px;display:flex;flex-direction:column;gap:7px;
+  overflow:auto;overscroll-behavior:contain;
+}
+.dl-row{
+  display:flex;align-items:center;gap:12px;
+  padding:9px 12px;border-radius:12px;
+  border:1px solid var(--line);background:var(--panel-2);
+  transition:border-color var(--ease),background var(--ease);
+}
+.dl-row:hover{border-color:var(--line-2);background:var(--panel)}
+.dl-file{
+  width:34px;height:34px;border-radius:9px;flex-shrink:0;
+  display:grid;place-items:center;
+  background:var(--panel);border:1px solid var(--line);
+  color:var(--ink-3);
+}
+.dl-row:hover .dl-file{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+.dl-file svg{width:16px;height:16px}
+.dl-meta{min-width:0;flex:1}
+.dl-name{
+  font-size:13.5px;font-weight:600;letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.dl-sub{
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+  font-size:11px;color:var(--ink-3);margin-top:2px;
+  font-variant-numeric:tabular-nums;
+}
+.dl-sub i{width:2px;height:2px;border-radius:50%;background:currentColor;opacity:.6}
+.dl-size{
+  font-size:10.5px;color:var(--ink-2);font-weight:600;
+  padding:0 6px;border-radius:5px;background:var(--panel);
+  border:1px solid var(--line);
+}
+.dl-btn{
+  display:inline-flex;align-items:center;gap:5px;flex-shrink:0;
+  height:30px;padding:0 14px;border-radius:999px;
+  background:var(--accent);color:#fff;
+  font-size:12px;font-weight:650;text-decoration:none;
+  transition:all var(--ease);
+  box-shadow:0 2px 10px -3px color-mix(in srgb,var(--accent) 70%,transparent);
+}
+.dl-btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.dl-btn:active{transform:none}
+.dl-btn svg{width:12px;height:12px}
+.dl-foot{
+  display:flex;align-items:center;gap:6px;
+  padding:0 16px 14px;font-size:11px;color:var(--ink-3);
+}
+
 /* ============ 响应式 ============ */
 @media (max-width:860px){
   .pos{grid-template-columns:1fr;gap:14px}
@@ -362,17 +473,23 @@ html[data-theme="dark"] .tag[data-t="SP"]{color:#a98cd8;background:rgba(169,140,
   .pos-name{font-size:21px}
   .pos-name span{font-size:26px}
   .pos-en{margin:0}
-  .wip{margin:0 0 0 auto}
   .filters{margin-left:0;width:100%}
   .search{max-width:none}
 }
 @media (max-width:520px){
-  .grid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
-  .champ-name{font-size:11.5px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:9px}
+  .champ-name{font-size:12px}
+  .tag{font-size:10.5px;line-height:1.7;padding:0 6px}
   .role-tag{font-size:9px;padding:0 4px}
   .brand-txt small{display:none}
   .pill-count{height:28px;padding:0 9px}
   .hero .meta{font-size:11px}
+  .dl-trigger{padding:0 9px}
+  .dl-trigger span{display:none}
+  .dl{align-items:center;padding:14px 12px}
+  .dl-body{max-height:min(56vh,420px)}
+  .dl-row{gap:9px;padding:8px 10px}
+  .dl-btn{padding:0 12px}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition-duration:.01ms!important;animation-duration:.01ms!important}
@@ -387,12 +504,18 @@ html[data-theme="dark"] .tag[data-t="SP"]{color:#a98cd8;background:rgba(169,140,
   <div class="brand">
     <span class="brand-mark" aria-hidden="true">OS</span>
     <span class="brand-txt">
-      <b>冠军支持列表</b>
-      <small>Champion Support</small>
+      <b>英雄支持列表</b>
+      <small>Hero Support</small>
     </span>
   </div>
   <div class="head-right">
     <span class="pill-count">共计 <b id="totalCount">0</b> 位</span>
+    <button class="dl-trigger" id="dlBtn" aria-haspopup="dialog" aria-expanded="false" title="插件文件下载">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 18v2h16v-2"/>
+      </svg>
+      <span>文件下载</span>
+    </button>
     <button class="icon-btn" id="themeBtn" aria-label="切换深浅模式" title="切换深浅模式">
       <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
         <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>
@@ -406,15 +529,13 @@ html[data-theme="dark"] .tag[data-t="SP"]{color:#a98cd8;background:rgba(169,140,
 
 <div class="wrap">
   <section class="hero">
-    <h1>OS 冠军支持列表 <span class="h1-num" id="heroNum">0</span><span class="h1-unit">位英雄</span></h1>
-    <p>按上单、中单、打野、下路、辅助五个位置整理的英雄支持清单，含支持来源标签。搜索支持英雄名、称号与拼音首字母。</p>
+    <h1>OS 英雄支持列表 <span class="h1-num" id="heroNum">0</span><span class="h1-unit">位英雄</span></h1>
+    <p class="hero-note">本页面由 QQ541412316 更新，提供建议请联系我，后续更新合集评分系统。</p>
     <nav class="jump" id="jump" aria-label="跳转到位置"></nav>
     <div class="meta">
       <span>更新于 <time id="updDate">—</time></span>
       <span class="dot"></span>
       <span>共 5 个位置</span>
-      <span class="dot"></span>
-      <span>图源：腾讯英雄联盟官方英雄库</span>
     </div>
   </section>
 </div>
@@ -441,7 +562,6 @@ html[data-theme="dark"] .tag[data-t="SP"]{color:#a98cd8;background:rgba(169,140,
 
 <div class="wrap">
   <footer class="site-foot">
-    <span>英雄图标与名称版权归 Riot Games / 腾讯所有，本页仅作支持情况整理展示。</span>
     <span class="right">Powered by OS Core</span>
   </footer>
 </div>
@@ -474,6 +594,32 @@ html[data-theme="dark"] .tag[data-t="SP"]{color:#a98cd8;background:rgba(169,140,
   </div>
 </div>
 
+<div class="dl" id="dlPanel" hidden>
+  <div class="dl-bd" data-dl-close></div>
+  <div class="dl-card" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
+    <div class="dl-head">
+      <span class="dl-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 8V6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v2"/>
+          <path d="M3.2 10h17.6l-1.5 8.2a2 2 0 0 1-2 1.8H6.7a2 2 0 0 1-2-1.8L3.2 10z"/>
+          <path d="M12 12.6v4"/><path d="M10.2 14.8 12 16.6l1.8-1.8"/>
+        </svg>
+      </span>
+      <span class="dl-title">
+        <b id="dlTitle">文件下载</b>
+        <small>File Download</small>
+      </span>
+      <button class="dl-close" data-dl-close aria-label="关闭下载面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="dl-body" id="dlBody"></div>
+    <div class="dl-foot" id="dlFoot"></div>
+  </div>
+</div>
+
 <script src="data.js"></script>
 <script>
 (function () {
@@ -481,7 +627,7 @@ html[data-theme="dark"] .tag[data-t="SP"]{color:#a98cd8;background:rgba(169,140,
 
   var DATA = window.OS_DATA || { positions: [] };
   var CDN = "https://game.gtimg.cn/images/lol/act/img/champion/";
-  var ALL_TAGS = ["官方", "MIKU", "X", "常规", "RE", "SP"];
+  var ALL_TAGS = ["官方", "MIKU", "X", "RE", "SP", "ARDENT"];
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var board = $("#board");
@@ -629,8 +775,7 @@ html[data-theme="dark"] .tag[data-t="SP"]{color:#a98cd8;background:rgba(169,140,
       head.className = "pos-head";
       head.innerHTML =
         '<div class="pos-name">' + p.pos + "<span>" + list.length + "</span></div>" +
-        '<div class="pos-en">' + p.en + " · " + list.length + " champs</div>" +
-        (p.wip ? '<div class="wip" title="施工中的英雄，图源待补"><b>WIP</b>' + p.wip + " 位在研</div>" : "");
+        '<div class="pos-en">' + p.en + " · " + list.length + " champs</div>";
 
       var grid = document.createElement("div");
       grid.className = "grid";
@@ -708,6 +853,70 @@ html[data-theme="dark"] .tag[data-t="SP"]{color:#a98cd8;background:rgba(169,140,
     searchWrap.classList.remove("has-val");
     render();
     qInput.focus();
+  });
+
+  /* ---------- 文件下载 ---------- */
+  var FILES = [
+    { name: "miku_aio.os",       path: "files/miku_aio.os",      size: "985 KB", date: "2026-12-02 03:44" },
+    { name: "ARDENT (Fixed).os", path: "files/ARDENT_Fixed.os",  size: "166 KB", date: "2026-11-30 18:24" },
+    { name: "RE.os",             path: "files/RE.os",            size: "462 KB", date: "2026-12-01 06:09" },
+    { name: "StarLink.os",       path: "files/StarLink.os",      size: "323 KB", date: "2026-11-30 21:01" },
+    { name: "X.os",              path: "files/X.os",             size: "795 KB", date: "2026-12-01 06:11" },
+    { name: "Spro.os",           path: "files/Spro.os",          size: "798 KB", date: "2026-12-02 02:34" }
+  ];
+
+  var dlPanel = $("#dlPanel"), dlBtn = $("#dlBtn"), dlBody = $("#dlBody");
+
+  (function buildDownloads() {
+    var DOC_ICON =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>' +
+      '<path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>';
+
+    var frag = document.createDocumentFragment();
+    FILES.forEach(function (f) {
+      var row = document.createElement("div");
+      row.className = "dl-row";
+      row.innerHTML =
+        '<span class="dl-file" aria-hidden="true">' + DOC_ICON + "</span>" +
+        '<div class="dl-meta">' +
+          '<div class="dl-name">' + f.name + "</div>" +
+          '<div class="dl-sub"><span>' + f.date + '</span><span class="dl-size">' + f.size + "</span></div>" +
+        "</div>" +
+        '<a class="dl-btn" href="' + f.path + '" download="' + f.name + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M12 4v10"/><path d="M8 10.5 12 14.5l4-4"/><path d="M5 19h14"/></svg>下载</a>';
+      frag.appendChild(row);
+    });
+    dlBody.appendChild(frag);
+
+    var total = 0;
+    FILES.forEach(function (f) { total += parseFloat(f.size); });
+    $("#dlFoot").innerHTML = "共 <b>" + FILES.length + "</b> 个文件 · 合计 " +
+      (total >= 1024 ? (total / 1024).toFixed(1) + " MB" : Math.round(total) + " KB");
+  })();
+
+  function openDl() {
+    dlPanel.hidden = false;
+    dlBtn.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+    $(".dl-close", dlPanel).focus();
+  }
+  function closeDl() {
+    dlPanel.hidden = true;
+    dlBtn.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+    dlBtn.focus();
+  }
+
+  dlBtn.addEventListener("click", function () {
+    if (dlPanel.hidden) openDl(); else closeDl();
+  });
+  dlPanel.addEventListener("click", function (e) {
+    if (e.target.hasAttribute("data-dl-close")) closeDl();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !dlPanel.hidden) closeDl();
   });
 
   buildFilters();

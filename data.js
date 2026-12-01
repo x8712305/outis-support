@@ -1,11 +1,10 @@
-/* OS冠军支持列表 · 数据源：腾讯英雄联盟官方英雄库 */
+/* OS英雄支持列表 · 数据源：腾讯英雄联盟官方英雄库 */
 window.OS_DATA = {
  "updated": "2026-12-02",
  "positions": [
   {
    "pos": "上单",
    "en": "TOP",
-   "wip": 2,
    "champions": [
     {
      "name": "蒙多医生",
@@ -222,7 +221,6 @@ window.OS_DATA = {
   {
    "pos": "中单",
    "en": "MID",
-   "wip": 2,
    "champions": [
     {
      "name": "阿狸",
@@ -454,7 +452,6 @@ window.OS_DATA = {
   {
    "pos": "打野",
    "en": "JG",
-   "wip": 2,
    "champions": [
     {
      "name": "赫卡里姆",
@@ -590,7 +587,7 @@ window.OS_DATA = {
       "战士"
      ],
      "tags": [
-      "常规"
+      "RE"
      ],
      "kw": "傲之追猎者,狮子狗,雷恩加尔,szg,leje,azzlz,Rengar,aozhizhuiliezhe,shizigou,leienjiaer"
     },
@@ -655,7 +652,6 @@ window.OS_DATA = {
   {
    "pos": "下路",
    "en": "ADC",
-   "wip": 1,
    "champions": [
     {
      "name": "艾希",
@@ -709,7 +705,8 @@ window.OS_DATA = {
      ],
      "tags": [
       "官方",
-      "SP"
+      "SP",
+      "ARDENT"
      ],
      "kw": "暴走萝莉,萝莉,金克丝,Jinx,jks,ll,bzll,baozouluoli,luoli,jinkesi,金克丝"
     },
@@ -1002,7 +999,6 @@ window.OS_DATA = {
   {
    "pos": "辅助",
    "en": "SUP",
-   "wip": 1,
    "champions": [
     {
      "name": "布里茨",
