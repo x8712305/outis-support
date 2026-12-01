@@ -291,41 +291,69 @@ html[data-theme="dark"] .tag[data-t="SP"]{color:#a98cd8;background:rgba(169,140,
 .site-foot .right{margin-left:auto;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
 
 /* ============ 详情弹层 ============ */
-.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px}
-.modal[hidden]{display:none}
+.modal{
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  width:100%;height:100%;
+  z-index:80;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+}
+.modal[hidden]{display:none!important}
 .modal-bd{
-  position:absolute;inset:0;background:rgba(10,11,14,.5);
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background:rgba(10,11,14,.54);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   animation:fade 200ms ease both;
 }
 .modal-card{
-  position:relative;width:min(380px,100%);
+  position:relative;width:min(392px,100%);
+  max-height:calc(100vh - 40px);overflow:hidden;
   background:var(--panel);border:1px solid var(--line-2);
-  border-radius:var(--r-lg);box-shadow:var(--shadow-lg);
-  padding:22px;animation:pop 220ms cubic-bezier(.2,.8,.3,1) both;
+  border-radius:20px;box-shadow:var(--shadow-lg);
+  animation:pop 240ms cubic-bezier(.2,.8,.3,1) both;
 }
 @keyframes fade{from{opacity:0}to{opacity:1}}
-@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
-.modal-body{display:flex;gap:16px;align-items:center}
-.modal-body img{
-  width:96px;height:96px;border-radius:var(--r-md);flex-shrink:0;
-  border:1px solid var(--line);object-fit:cover;background:var(--panel-2);
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.modal-banner{position:relative;height:94px;overflow:hidden;background:var(--panel-2)}
+.modal-banner img{
+  width:100%;height:100%;object-fit:cover;
+  transform:scale(1.22);filter:saturate(1.06);
 }
-.modal-info{min-width:0}
-.modal-info h3{margin:0;font-size:20px;font-weight:700;letter-spacing:-.02em}
-.modal-info .sub{color:var(--ink-3);font-size:12px;margin-top:1px}
-.modal-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
-.modal-tags .tag{font-size:10.5px;padding:1px 6px;border-radius:4px}
-.modal-tags .tag.role{color:var(--ink-2);background:var(--panel-2);border-color:var(--line)}
+.modal-banner::after{
+  content:"";position:absolute;top:0;left:0;right:0;bottom:0;
+  background:linear-gradient(to bottom,rgba(8,9,12,.34) 0%,rgba(8,9,12,.06) 42%,var(--panel) 99%);
+}
+.modal-icon{
+  position:absolute;left:20px;top:56px;z-index:2;
+  width:74px;height:74px;border-radius:15px;object-fit:cover;
+  border:3px solid var(--panel);background:var(--panel);
+  box-shadow:0 12px 30px -12px rgba(0,0,0,.65);
+}
 .modal-close{
-  position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:8px;
-  display:grid;place-items:center;color:var(--ink-3);
+  position:absolute;right:10px;top:10px;z-index:3;
+  width:28px;height:28px;border-radius:9px;
+  display:grid;place-items:center;color:#fff;
+  background:rgba(12,14,18,.42);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transition:background var(--ease);
 }
-.modal-close:hover{color:var(--ink);background:var(--panel-2)}
-.modal-note{
-  margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
-  font-size:11.5px;color:var(--ink-3);
+.modal-close:hover{background:rgba(12,14,18,.72)}
+.modal-box{padding:46px 20px 18px}
+.modal-top{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.modal-top h3{margin:0;font-size:21px;font-weight:750;letter-spacing:-.02em}
+.modal-pos{
+  font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:650;
 }
+.modal-sub{margin:1px 0 0;font-size:12.5px;color:var(--ink-3)}
+.modal-sec{
+  display:flex;align-items:center;gap:10px;
+  margin-top:13px;padding-top:12px;border-top:1px solid var(--line);
+}
+.modal-label{font-size:11px;color:var(--ink-3);flex-shrink:0;width:52px}
+.modal-chips{display:flex;gap:5px;flex-wrap:wrap}
+.modal-chips .tag{font-size:10.5px;padding:1px 7px;border-radius:5px}
+.modal-chips .tag.role{color:var(--ink-2);background:var(--panel-2);border-color:var(--line)}
 
 /* ============ 响应式 ============ */
 @media (max-width:860px){
@@ -422,19 +450,27 @@ html[data-theme="dark"] .tag[data-t="SP"]{color:#a98cd8;background:rgba(169,140,
   <div class="modal-bd" data-close></div>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mName">
     <button class="modal-close" data-close aria-label="关闭">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:15px;height:15px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="width:14px;height:14px">
         <path d="M6 6l12 12M18 6L6 18"/>
       </svg>
     </button>
-    <div class="modal-body">
-      <img id="mImg" src="" alt="">
-      <div class="modal-info">
+    <div class="modal-banner"><img id="mBanner" src="" alt="" aria-hidden="true"></div>
+    <img class="modal-icon" id="mImg" src="" alt="">
+    <div class="modal-box">
+      <div class="modal-top">
         <h3 id="mName">—</h3>
-        <div class="sub" id="mSub">—</div>
-        <div class="modal-tags" id="mTags"></div>
+        <span class="modal-pos" id="mPos">—</span>
+      </div>
+      <p class="modal-sub" id="mSub">—</p>
+      <div class="modal-sec">
+        <span class="modal-label">定位</span>
+        <div class="modal-chips" id="mRoles"></div>
+      </div>
+      <div class="modal-sec">
+        <span class="modal-label">支持来源</span>
+        <div class="modal-chips" id="mTags"></div>
       </div>
     </div>
-    <p class="modal-note" id="mNote">—</p>
   </div>
 </div>
 
@@ -617,21 +653,36 @@ html[data-theme="dark"] .tag[data-t="SP"]{color:#a98cd8;background:rgba(169,140,
   var lastFocus = null;
 
   function openModal(c) {
-    $("#mImg").src = CDN + c.alias + ".png";
-    $("#mImg").alt = c.name;
+    var src = CDN + c.alias + ".png";
+    var banner = $("#mBanner");
+    var icon = $("#mImg");
+    banner.src = src;
+    icon.src = src;
+    icon.alt = c.name;
+    banner.onerror = function () {
+      banner.src = "https://ddragon.leagueoflegends.com/cdn/15.1.1/img/champion/" + c.alias + ".png";
+    };
+    icon.onerror = function () {
+      icon.src = "https://ddragon.leagueoflegends.com/cdn/15.1.1/img/champion/" + c.alias + ".png";
+    };
     $("#mName").textContent = c.name;
-    $("#mSub").textContent = c.title + " · " + c._pos + " / " + c._posEn;
-    $("#mTags").innerHTML =
-      (c.roles || []).map(function (r) { return '<span class="tag role">' + r + "</span>"; }).join("") +
-      c.tags.map(function (t) { return '<span class="tag" data-t="' + t + '">' + t + "</span>"; }).join("");
-    $("#mNote").textContent = "支持标签：" + c.tags.join(" / ") + "　·　定位：" + (c.roles || []).join(" / ");
+    $("#mPos").textContent = c._pos + " · " + c._posEn;
+    $("#mSub").textContent = c.title;
+    $("#mRoles").innerHTML = (c.roles || []).map(function (r) {
+      return '<span class="tag role">' + r + "</span>";
+    }).join("") || '<span class="tag role">—</span>';
+    $("#mTags").innerHTML = c.tags.map(function (t) {
+      return '<span class="tag" data-t="' + t + '">' + t + "</span>";
+    }).join("");
     lastFocus = document.activeElement;
     modal.hidden = false;
+    document.body.style.overflow = "hidden";
     $(".modal-close", modal).focus();
   }
 
   function closeModal() {
     modal.hidden = true;
+    document.body.style.overflow = "";
     if (lastFocus) lastFocus.focus();
   }
 
