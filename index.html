@@ -137,6 +137,8 @@ html:not([data-theme="dark"]) .ico-moon{display:none}
 }
 .hero .meta span{display:inline-flex;align-items:center;gap:6px}
 .dot{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5}
+.hero .meta #busuanzi_container_site_pv .dot{margin-right:6px}
+#busuanzi_value_site_pv{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink-2)}
 
 /* ============ 工具条 ============ */
 .toolbar{
@@ -536,6 +538,7 @@ html[data-theme="dark"] .modal-top h3{color:#ffffff}
       <span>更新于 <time id="updDate">—</time></span>
       <span class="dot"></span>
       <span>共 5 个位置</span>
+      <span id="busuanzi_container_site_pv" style="display:none"><span class="dot"></span>访问 <b id="busuanzi_value_site_pv">0</b> 次</span>
     </div>
   </section>
 </div>
@@ -923,5 +926,6 @@ html[data-theme="dark"] .modal-top h3{color:#ffffff}
   render();
 })();
 </script>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>
