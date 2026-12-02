@@ -156,7 +156,8 @@ window.OS_DATA = {
       "射手"
      ],
      "tags": [
-      "X"
+      "X",
+      "MIKU"
      ],
      "kw": "未来守护者,杰斯,Jayce,js,wlshz,weilaishouhuzhe,jiesi"
     },
@@ -460,6 +461,19 @@ window.OS_DATA = {
       "PT"
      ],
      "kw": "正义巨像,加里奥,Galio,jla,zyjx,zhengyijuxiang,jialiao"
+    },
+    {
+     "name": "劫",
+     "title": "影流之主",
+     "alias": "Zed",
+     "role": "刺客",
+     "roles": [
+      "刺客"
+     ],
+     "tags": [
+      "MIKU"
+     ],
+     "kw": "影流之主,劫,j,ylzz,Zed,yingliuzhizhu,jie"
     }
    ]
   },
@@ -720,7 +734,8 @@ window.OS_DATA = {
      "tags": [
       "官方",
       "SP",
-      "ARDENT"
+      "ARDENT",
+      "MIKU"
      ],
      "kw": "暴走萝莉,萝莉,金克丝,Jinx,jks,ll,bzll,baozouluoli,luoli,jinkesi,金克丝"
     },
