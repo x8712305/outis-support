@@ -542,88 +542,129 @@ html[data-theme="dark"] .modal-top h3{color:#ffffff}
   opacity:.92;font-variant-numeric:tabular-nums;
 }
 
-/* ============ 评论区：无论明暗主题都用浅色卡片 ============ */
+/* ============ 评论区：现代渐变卡片设计 ============ */
 .m-talk{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
-.m-talk-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
-.m-talk-title{font-size:11px;font-weight:650;letter-spacing:.02em;color:var(--ink-3)}
-.m-talk-title b{color:var(--ink-2);font-weight:700}
+.m-talk-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:11px}
+.m-talk-title{font-size:11.5px;font-weight:650;letter-spacing:.02em;color:var(--ink-3)}
+.m-talk-title b{color:var(--ink);font-weight:700}
 .m-talk-count{font-size:10.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
 
 .talk{
-  --tk-bg:#fff;--tk-bg2:#f5f4f1;--tk-line:#e5e2dc;--tk-line-2:#d7d3cb;
-  --tk-ink:#1f2329;--tk-ink2:#5f6670;--tk-ink3:#9298a1;
-  background:var(--tk-bg);border:1px solid var(--tk-line);border-radius:13px;
-  padding:11px 12px 3px;color:var(--tk-ink);
-  box-shadow:0 1px 2px rgba(16,18,22,.05);
+  --tk-primary:#3b82f6;--tk-primary-hover:#2563eb;--tk-primary-light:rgba(59,130,246,.08);
+  --tk-bg:#fafaf9;--tk-bg2:#ffffff;--tk-line:#e7e5e4;--tk-line-2:#d6d3d1;
+  --tk-ink:#18181b;--tk-ink2:#52525b;--tk-ink3:#a1a1aa;
+  --tk-success:#10b981;--tk-danger:#ef4444;--tk-shadow:0 2px 8px rgba(0,0,0,.04);
+  background:linear-gradient(135deg,#fefefe 0%,#f8f9fa 100%);
+  border:1px solid var(--tk-line);border-radius:16px;
+  padding:16px 18px 8px;color:var(--tk-ink);
+  box-shadow:var(--tk-shadow),0 0 0 1px rgba(0,0,0,.02);
+  transition:box-shadow var(--ease);
 }
-html[data-theme="dark"] .talk{box-shadow:0 8px 26px -14px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.05)}
+.talk:hover{box-shadow:0 4px 12px rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.03)}
+html[data-theme="dark"] .talk{
+  --tk-bg:#1c1917;--tk-bg2:#27241d;--tk-line:#3f3f46;--tk-line-2:#52525b;
+  --tk-ink:#fafaf9;--tk-ink2:#d4d4d8;--tk-ink3:#a1a1aa;
+  background:linear-gradient(135deg,#1c1917 0%,#27241d 100%);
+  box-shadow:0 4px 16px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.06);
+}
 
-/* 浅色卡片内的合集配色（深色主题的亮色变量在白底上对比不足） */
-.talk .tpick[data-t="官方"],.talk .tk-badge[data-t="官方"]{--tc:#b5342a;--tb:rgba(181,52,42,.07);--tl:rgba(181,52,42,.20)}
-.talk .tpick[data-t="MIKU"],.talk .tk-badge[data-t="MIKU"]{--tc:#137f7a;--tb:rgba(19,127,122,.07);--tl:rgba(19,127,122,.22)}
-.talk .tpick[data-t="X"],.talk .tk-badge[data-t="X"]{--tc:#96690f;--tb:rgba(150,105,15,.08);--tl:rgba(150,105,15,.22)}
-.talk .tpick[data-t="RE"],.talk .tk-badge[data-t="RE"]{--tc:#4a5c76;--tb:rgba(74,92,118,.08);--tl:rgba(74,92,118,.22)}
-.talk .tpick[data-t="SP"],.talk .tk-badge[data-t="SP"]{--tc:#63458c;--tb:rgba(99,69,140,.08);--tl:rgba(99,69,140,.22)}
-.talk .tpick[data-t="ARDENT"],.talk .tk-badge[data-t="ARDENT"]{--tc:#a52f5e;--tb:rgba(165,47,94,.07);--tl:rgba(165,47,94,.20)}
-.talk .tpick[data-t="PT"],.talk .tk-badge[data-t="PT"]{--tc:#2f7549;--tb:rgba(47,117,73,.07);--tl:rgba(47,117,73,.22)}
+/* 合集标签配色 */
+.talk .tpick[data-t="官方"],.talk .tk-badge[data-t="官方"]{--tc:#dc2626;--tb:rgba(220,38,38,.1);--tl:rgba(220,38,38,.25)}
+.talk .tpick[data-t="MIKU"],.talk .tk-badge[data-t="MIKU"]{--tc:#0891b2;--tb:rgba(8,145,178,.1);--tl:rgba(8,145,178,.25)}
+.talk .tpick[data-t="X"],.talk .tk-badge[data-t="X"]{--tc:#ea580c;--tb:rgba(234,88,12,.1);--tl:rgba(234,88,12,.25)}
+.talk .tpick[data-t="RE"],.talk .tk-badge[data-t="RE"]{--tc:#6366f1;--tb:rgba(99,102,241,.1);--tl:rgba(99,102,241,.25)}
+.talk .tpick[data-t="SP"],.talk .tk-badge[data-t="SP"]{--tc:#a855f7;--tb:rgba(168,85,247,.1);--tl:rgba(168,85,247,.25)}
+.talk .tpick[data-t="ARDENT"],.talk .tk-badge[data-t="ARDENT"]{--tc:#ec4899;--tb:rgba(236,72,153,.1);--tl:rgba(236,72,153,.25)}
+.talk .tpick[data-t="PT"],.talk .tk-badge[data-t="PT"]{--tc:#10b981;--tb:rgba(16,185,129,.1);--tl:rgba(16,185,129,.25)}
 
-.tk-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.tk-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .tk-nick{
   flex:1 1 auto;min-width:0;box-sizing:border-box;
-  border:1px solid var(--tk-line);background:var(--tk-bg2);border-radius:8px;
-  padding:7px 9px;font:inherit;font-size:12px;color:var(--tk-ink);outline:none;
-  -webkit-user-select:text;user-select:text;
+  border:1.5px solid var(--tk-line);background:var(--tk-bg2);border-radius:10px;
+  padding:10px 12px;font:inherit;font-size:13px;color:var(--tk-ink);outline:none;
+  -webkit-user-select:text;user-select:text;transition:all var(--ease);
 }
 .tk-nick::placeholder{color:var(--tk-ink3)}
-.tk-nick:focus{border-color:var(--tk-line-2);background:#fff}
-.tk-to{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--tk-ink2);white-space:nowrap}
+.tk-nick:focus{border-color:var(--tk-primary);background:var(--tk-bg2);box-shadow:0 0 0 3px var(--tk-primary-light)}
+.tk-to{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--tk-ink2);white-space:nowrap;font-weight:500}
 .tk-to select{
-  border:1px solid var(--tk-line);background:var(--tk-bg2);color:var(--tk-ink);
-  border-radius:7px;padding:6px 4px;font:inherit;font-size:11.5px;font-weight:650;
-  outline:none;cursor:pointer;max-width:88px;
+  border:1.5px solid var(--tk-line);background:var(--tk-bg2);color:var(--tk-ink);
+  border-radius:9px;padding:9px 7px;font:inherit;font-size:12.5px;font-weight:600;
+  outline:none;cursor:pointer;transition:all var(--ease);
 }
-.tk-to select:focus{border-color:var(--tk-line-2)}
+.tk-to select:focus{border-color:var(--tk-primary);box-shadow:0 0 0 3px var(--tk-primary-light)}
 .tk-text{
-  display:block;width:100%;box-sizing:border-box;resize:vertical;min-height:66px;
-  border:1px solid var(--tk-line);background:var(--tk-bg2);border-radius:9px;
-  padding:9px 10px;font:inherit;font-size:12.5px;line-height:1.68;color:var(--tk-ink);
-  outline:none;-webkit-user-select:text;user-select:text;
+  display:block;width:100%;box-sizing:border-box;resize:vertical;min-height:88px;
+  border:1.5px solid var(--tk-line);background:var(--tk-bg2);border-radius:12px;
+  padding:12px 14px;font:inherit;font-size:13.5px;line-height:1.65;color:var(--tk-ink);
+  outline:none;-webkit-user-select:text;user-select:text;transition:all var(--ease);
 }
 .tk-text::placeholder{color:var(--tk-ink3)}
-.tk-text:focus{border-color:var(--tk-line-2);background:#fff}
-.tk-foot{display:flex;align-items:center;gap:8px;padding:7px 0 5px}
-.tk-num{font-size:11px;color:var(--tk-ink3);font-variant-numeric:tabular-nums}
+.tk-text:focus{border-color:var(--tk-primary);background:var(--tk-bg2);box-shadow:0 0 0 3px var(--tk-primary-light)}
+.tk-foot{display:flex;align-items:center;gap:10px;padding:8px 0 6px}
+.tk-num{font-size:11.5px;color:var(--tk-ink3);font-variant-numeric:tabular-nums}
 .tk-num b{font-weight:700;color:var(--tk-ink2)}
-.tk-num.warn,.tk-num.warn b{color:#b5342a}
-.tk-err{margin-left:auto;font-size:11px;color:#b5342a;opacity:0;transition:opacity var(--ease)}
+.tk-num.warn,.tk-num.warn b{color:var(--tk-danger)}
+.tk-err{margin-left:auto;font-size:11.5px;color:var(--tk-danger);font-weight:500;opacity:0;transition:opacity var(--ease)}
 .tk-err.show{opacity:1}
 .tk-send{
-  margin-left:auto;flex:0 0 auto;border:0;border-radius:8px;
-  background:#c0392b;color:#fff;font:inherit;font-size:12px;font-weight:650;
-  padding:7px 17px;cursor:pointer;transition:filter var(--ease),opacity var(--ease);
+  margin-left:auto;flex:0 0 auto;border:0;border-radius:10px;
+  background:linear-gradient(135deg,#3b82f6 0%,#2563eb 100%);
+  color:#fff;font:inherit;font-size:13px;font-weight:650;
+  padding:10px 22px;cursor:pointer;
+  box-shadow:0 2px 8px rgba(59,130,246,.25);
+  transition:all var(--ease);
 }
-.tk-send:hover{filter:brightness(1.06)}
-.tk-send[disabled]{opacity:.55;cursor:default;filter:none}
+.tk-send:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(59,130,246,.35)}
+.tk-send:active{transform:translateY(0);box-shadow:0 2px 6px rgba(59,130,246,.2)}
+.tk-send[disabled]{opacity:.5;cursor:default;transform:none;box-shadow:none}
 
-.tk-list{margin-top:3px;border-top:1px solid var(--tk-line)}
-.tk-item{padding:11px 0 10px;border-bottom:1px solid var(--tk-line)}
-.tk-item:last-child{border-bottom:0}
-.tk-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
-.tk-badge{
-  font-size:9.5px;font-weight:700;padding:1.5px 6px;border-radius:5px;
-  color:var(--tc,var(--tk-ink2));background:var(--tb,rgba(0,0,0,.04));
-  border:1px solid var(--tl,rgba(0,0,0,.08));line-height:1.5;
+.tk-list{margin-top:8px;border-top:1px solid var(--tk-line);padding-top:4px}
+.tk-item{
+  padding:14px 0;border-bottom:1px solid rgba(0,0,0,.03);
+  transition:all var(--ease);position:relative;
 }
-.tk-nick-name{font-size:12px;font-weight:650;color:var(--tk-ink)}
-.tk-time{margin-left:auto;font-size:10.5px;color:var(--tk-ink3);font-variant-numeric:tabular-nums}
-.tk-body{font-size:12.5px;line-height:1.72;color:#343a42;word-break:break-word;overflow-wrap:anywhere}
-.tk-body p{margin:0 0 5px}
+.tk-item:last-child{border-bottom:0}
+.tk-item:hover{background:var(--tk-primary-light);margin:0 -12px;padding-left:12px;padding-right:12px;border-radius:10px}
+.tk-item.is-reply{padding-left:28px;border-left:3px solid var(--tk-primary);margin-left:12px;background:var(--tk-primary-light);border-radius:0 10px 10px 0}
+.tk-item.is-reply::before{
+  content:'';position:absolute;left:12px;top:18px;
+  width:12px;height:12px;border-radius:50%;
+  background:var(--tk-primary);opacity:.3;
+}
+.tk-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:7px}
+.tk-hint{font-size:10.5px;color:var(--tk-ink3);font-weight:400}
+.tk-badge{
+  font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;
+  color:var(--tc,var(--tk-ink2));background:var(--tb,rgba(0,0,0,.05));
+  border:1.5px solid var(--tl,rgba(0,0,0,.1));line-height:1.3;
+}
+.tk-nick-name{font-size:13px;font-weight:700;color:var(--tk-ink)}
+.tk-time{margin-left:auto;font-size:11px;color:var(--tk-ink3);font-variant-numeric:tabular-nums}
+.tk-body{font-size:13.5px;line-height:1.7;color:var(--tk-ink2);word-break:break-word;overflow-wrap:anywhere}
+.tk-body p{margin:0 0 6px}
 .tk-body p:last-child{margin-bottom:0}
-.tk-body a{color:#a5301f;text-decoration:underline;text-underline-offset:2px}
-.tk-body code{background:var(--tk-bg2);border-radius:4px;padding:1px 4px;font-size:11.5px}
-.tk-body img{max-width:100%;height:auto;border-radius:7px;margin:4px 0}
-.tk-body blockquote{margin:6px 0;padding:2px 0 2px 9px;border-left:2px solid var(--tk-line-2);color:var(--tk-ink2)}
-.tk-empty{padding:20px 0 18px;text-align:center;font-size:12px;color:var(--tk-ink3)}
+.tk-body a{color:var(--tk-primary);text-decoration:none;font-weight:500;border-bottom:1px solid transparent;transition:border-color var(--ease)}
+.tk-body a:hover{border-bottom-color:var(--tk-primary)}
+.tk-body code{background:var(--tk-line);border-radius:5px;padding:2px 6px;font-size:12px;color:var(--tk-ink)}
+.tk-body img{max-width:100%;height:auto;border-radius:10px;margin:6px 0;box-shadow:var(--tk-shadow)}
+.tk-body blockquote{margin:8px 0;padding:4px 0 4px 12px;border-left:3px solid var(--tk-primary);color:var(--tk-ink2);font-style:italic}
+.tk-actions{display:flex;align-items:center;gap:6px;margin-top:10px}
+.tk-act{
+  display:inline-flex;align-items:center;gap:5px;
+  border:0;background:var(--tk-bg2);color:var(--tk-ink3);
+  font:inherit;font-size:12px;font-weight:600;
+  padding:6px 12px;border-radius:8px;cursor:pointer;
+  border:1.5px solid transparent;
+  transition:all var(--ease);
+}
+.tk-act svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;transition:all var(--ease)}
+.tk-act:hover{background:var(--tk-line);color:var(--tk-ink);border-color:var(--tk-line-2)}
+.tk-act:active{transform:scale(.96)}
+.tk-act-like.on{color:#ef4444;background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.2)}
+.tk-act-like.on svg{fill:currentColor;stroke-width:1.8}
+.tk-act span{font-variant-numeric:tabular-nums}
+.tk-empty{padding:32px 0 28px;text-align:center;font-size:13px;color:var(--tk-ink3)}
 .chip .chip-like{margin-left:6px;font-size:10.5px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
 </style>
 </head>
@@ -730,8 +771,8 @@ html[data-theme="dark"] .talk{box-shadow:0 8px 26px -14px rgba(0,0,0,.75),0 0 0 
           <form class="tk-form" id="tkForm" autocomplete="off" novalidate>
             <div class="tk-row">
               <input class="tk-nick" id="tkNick" type="text" maxlength="24" placeholder="昵称（可改）" aria-label="昵称">
-              <label class="tk-to">发送到
-                <select id="tkTarget" aria-label="选择要评论的合集"></select>
+              <label class="tk-to">评论合集
+                <select id="tkTarget" aria-label="选择合集"></select>
               </label>
             </div>
             <textarea class="tk-text" id="tkText" maxlength="200" placeholder="说点什么…（200 字以内）" aria-label="评论内容"></textarea>
@@ -1122,6 +1163,7 @@ html[data-theme="dark"] .talk{box-shadow:0 8px 26px -14px rgba(0,0,0,.75),0 0 0 
   }
 
   const likes = readJSON(LIKE_KEY, {});
+  const commentLikes = readJSON("outis_comment_likes_v1", {});
   const likeKey = (a, t) => a + "/" + t;
   const isLiked = (a, t) => !!likes[likeKey(a, t)];
 
@@ -1355,14 +1397,29 @@ html[data-theme="dark"] .talk{box-shadow:0 8px 26px -14px rgba(0,0,0,.75),0 0 0 
 
   function itemHtml(o) {
     const tag = o._tag || (o.url || "").split("/").pop() || "";
+    const cid = o.objectId || o.id || "";
+    const likeCount = Number(o.like) || 0;
+    const isLiked = cid && commentLikes[cid];
+    const rawText = (o.comment || "").replace(/<[^>]+>/g, "");
+    const isReply = /^@[\s\S]+/.test(rawText);
     return (
-      '<div class="tk-item">' +
+      '<div class="tk-item' + (isReply ? " is-reply" : "") + '" data-cid="' + esc(cid) + '">' +
       '<div class="tk-meta">' +
-      (tag ? '<span class="tk-badge" data-t="' + esc(tag) + '">' + esc(tag) + "</span>" : "") +
+      (tag ? '<span class="tk-hint">来自</span><span class="tk-badge" data-t="' + esc(tag) + '">' + esc(tag) + " 合集</span>" : "") +
       '<span class="tk-nick-name">' + esc(o.nick || "匿名") + "</span>" +
       '<span class="tk-time">' + relTime(ts(o)) + "</span>" +
       "</div>" +
       '<div class="tk-body">' + (o.comment || "") + "</div>" +
+      '<div class="tk-actions">' +
+      '<button class="tk-act tk-act-like' + (isLiked ? " on" : "") + '" data-cid="' + esc(cid) + '" aria-pressed="' + (isLiked ? "true" : "false") + '" aria-label="' + (isLiked ? "取消点赞" : "点赞") + '">' +
+      '<svg viewBox="0 0 24 24"><path d="M12 20.4l-1.5-1.35C5.6 14.7 2.5 11.9 2.5 8.6 2.5 5.8 4.7 3.6 7.5 3.6c1.6 0 3.1.75 4.5 2.35C13.4 4.35 14.9 3.6 16.5 3.6c2.8 0 5 2.2 5 5 0 3.3-3.1 6.1-8 10.45L12 20.4z"/></svg>' +
+      '<span>' + (likeCount || "") + "</span>" +
+      "</button>" +
+      '<button class="tk-act tk-act-reply" aria-label="回复">' +
+      '<svg viewBox="0 0 24 24"><path d="M9 10h6M9 14h3M5 20l1.3-3.9A9 9 0 1 1 11 20H5z"/></svg>' +
+      "<span>回复</span>" +
+      "</button>" +
+      "</div>" +
       "</div>"
     );
   }
@@ -1502,16 +1559,64 @@ html[data-theme="dark"] .talk{box-shadow:0 8px 26px -14px rgba(0,0,0,.75),0 0 0 
 
   /* ---------- 事件 ---------- */
   document.addEventListener("click", function (e) {
+    // 合集标签点击
     const chip = e.target.closest(".tpick");
-    if (!chip || !curChamp) return;
-    const tag = chip.dataset.t;
-    if (e.target.closest(".tpick-like")) {
+    if (chip && curChamp) {
+      const tag = chip.dataset.t;
+      if (e.target.closest(".tpick-like")) {
+        e.preventDefault();
+        toggleLike(curChamp, tag, e.target.closest(".tpick-like"));
+        return;
+      }
+      if (e.target.closest(".tpick-sel")) {
+        selectTag(curChamp, curTag === tag ? null : tag);
+        return;
+      }
+    }
+
+    // 评论点赞
+    const likeBtn = e.target.closest(".tk-act-like");
+    if (likeBtn) {
       e.preventDefault();
-      toggleLike(curChamp, tag, e.target.closest(".tpick-like"));
+      const cid = likeBtn.dataset.cid;
+      if (!cid) return;
+      
+      const isLiked = !!commentLikes[cid];
+      const item = likeBtn.closest(".tk-item");
+      const countSpan = likeBtn.querySelector("span");
+      const currentCount = parseInt(countSpan.textContent) || 0;
+      
+      if (isLiked) {
+        delete commentLikes[cid];
+        likeBtn.classList.remove("on");
+        likeBtn.setAttribute("aria-pressed", "false");
+        likeBtn.setAttribute("aria-label", "点赞");
+        countSpan.textContent = currentCount > 1 ? String(currentCount - 1) : "";
+      } else {
+        commentLikes[cid] = 1;
+        likeBtn.classList.add("on");
+        likeBtn.setAttribute("aria-pressed", "true");
+        likeBtn.setAttribute("aria-label", "取消点赞");
+        countSpan.textContent = String(currentCount + 1);
+      }
+      writeJSON("outis_comment_likes_v1", commentLikes);
       return;
     }
-    if (e.target.closest(".tpick-sel")) {
-      selectTag(curChamp, curTag === tag ? null : tag);
+
+    // 评论回复
+    const replyBtn = e.target.closest(".tk-act-reply");
+    if (replyBtn) {
+      e.preventDefault();
+      const item = replyBtn.closest(".tk-item");
+      const nickEl = item ? item.querySelector(".tk-nick-name") : null;
+      const nick = nickEl ? nickEl.textContent.trim() : "";
+      const ta = document.getElementById("tkText");
+      if (ta && nick) {
+        ta.value = "@" + nick + " ";
+        ta.focus();
+        const box = document.querySelector(".talk");
+        if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
   });
 
@@ -1591,6 +1696,13 @@ html[data-theme="dark"] .talk{box-shadow:0 8px 26px -14px rgba(0,0,0,.75),0 0 0 
     open: async function (champ) {
       curChamp = champ;
       curTag = null;
+      
+      // 切换英雄时清空输入框
+      const ta = document.getElementById("tkText");
+      if (ta) ta.value = "";
+      updateNum();
+      showErr("");
+      
       applyNick();
       renderChips(champ);
       selectTag(champ, null); // 默认「全部」：不预选任何合集
