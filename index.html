@@ -619,7 +619,14 @@ html[data-theme="dark"] .talk{
 .tk-send:active{transform:translateY(0);box-shadow:0 2px 6px rgba(59,130,246,.2)}
 .tk-send[disabled]{opacity:.5;cursor:default;transform:none;box-shadow:none}
 
-.tk-list{margin-top:8px;border-top:1px solid var(--tk-line);padding-top:4px}
+.tk-list{
+  margin-top:8px;border-top:1px solid var(--tk-line);padding-top:4px;
+  max-height:480px;overflow-y:auto;
+}
+.tk-list::-webkit-scrollbar{width:8px}
+.tk-list::-webkit-scrollbar-track{background:transparent}
+.tk-list::-webkit-scrollbar-thumb{background:var(--tk-line-2);border-radius:4px}
+.tk-list::-webkit-scrollbar-thumb:hover{background:var(--tk-ink3)}
 .tk-item{
   padding:14px 0;border-bottom:1px solid rgba(0,0,0,.03);
   transition:all var(--ease);position:relative;
