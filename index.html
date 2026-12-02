@@ -503,6 +503,49 @@ html[data-theme="dark"] .modal-top h3{color:#ffffff}
   .champ:hover .champ-img img{transform:none}
 }
 </style>
+<link rel="stylesheet" href="vendor/waline.css">
+<style>
+/* ---- 留言区 ---- */
+.talk{margin:clamp(44px,6vw,76px) 0 0;padding-top:clamp(26px,3.2vw,40px);border-top:1px solid var(--line)}
+.talk-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.talk-title{margin:0;font-size:clamp(17px,1.5vw,20px);font-weight:700;letter-spacing:.01em;color:var(--ink)}
+.talk-sub{font-size:12.5px;color:var(--ink-3)}
+.talk #waline{
+  --waline-font-size:14.5px;
+  --waline-theme-color:var(--accent);
+  --waline-active-color:#a5301f;
+  --waline-color:var(--ink);
+  --waline-bg-color:var(--panel);
+  --waline-bg-color-light:var(--panel-2);
+  --waline-bg-color-hover:var(--panel-2);
+  --waline-bg-color-disable:var(--panel-2);
+  --waline-border-color:var(--line-2);
+  --waline-text-color:var(--ink);
+  --waline-info-color:var(--ink-3);
+  --waline-info-bg-color:var(--panel-2);
+  --waline-light-grey:var(--ink-3);
+  --waline-dark-grey:var(--ink-2);
+  --waline-white:#fff;
+  --waline-disable-color:var(--ink-3);
+  --waline-code-bg-color:#23262d;
+  --waline-bq-color:var(--panel-2);
+  font-family:var(--font);
+}
+html[data-theme="dark"] .talk #waline{
+  --waline-active-color:#f0897c;
+  --waline-light-grey:#8b9099;
+  --waline-dark-grey:#b6bbc4;
+}
+/* 全局禁选时，评论区的输入框必须可编辑 */
+.talk #waline input,
+.talk #waline textarea,
+.talk #waline .wl-editor,
+.talk #waline .wl-editor *{-webkit-user-select:text;user-select:text}
+.talk #waline .wl-btn{border-radius:var(--r-sm)}
+.talk #waline .wl-panel{border-radius:var(--r-md);box-shadow:none;border-color:var(--line)}
+.talk #waline .wl-comment{border-radius:var(--r-md)}
+.talk #waline .wl-power{opacity:.45;font-size:11px}
+</style>
 </head>
 <body>
 
@@ -567,6 +610,17 @@ html[data-theme="dark"] .modal-top h3{color:#ffffff}
 </div>
 
 <main class="wrap board" id="board"></main>
+
+<div class="wrap">
+  <section class="talk" id="talk" aria-labelledby="talkTitle">
+    <div class="talk-head">
+      <h2 class="talk-title" id="talkTitle">留言</h2>
+      <span class="talk-sub">说点什么，或者报一个 Bug</span>
+    </div>
+    <div id="waline"></div>
+    <noscript><p class="talk-sub">留言区需要启用 JavaScript。</p></noscript>
+  </section>
+</div>
 
 <div class="wrap">
   <footer class="site-foot">
@@ -931,6 +985,43 @@ html[data-theme="dark"] .modal-top h3{color:#ffffff}
   buildFilters();
   render();
 })();
+</script>
+<script type="module">
+  import { init } from "./vendor/waline.js";
+
+  try {
+    init({
+      el: "#waline",
+      serverURL: "https://outis-comment.vercel.app",
+      lang: "zh-CN",
+      dark: false,
+      login: "disable",
+      requiredMeta: ["nick"],
+      pageSize: 20,
+      commentSorting: "newest",
+      reaction: true,
+      pageview: false,
+      imageUploader: false,
+      search: false,
+      emoji: false,
+      noCopyright: true,
+      meta: ["nick", "mail", "link"],
+      locale: {
+        placeholder: "留下你的想法，支持 Markdown…",
+        sofa: "还没有留言，来坐第一个沙发。",
+        nick: "昵称",
+        mail: "邮箱（不会被公开）",
+        link: "网站（可选）",
+        reaction0: "支持一下",
+        reaction1: "已支持",
+        submit: "发送",
+      },
+    });
+  } catch (e) {
+    var box = document.getElementById("waline");
+    if (box) box.innerHTML = '<p class="talk-sub">留言区加载失败，稍后刷新试试。</p>';
+    console.error(e);
+  }
 </script>
 <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <script>
