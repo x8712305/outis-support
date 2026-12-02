@@ -578,8 +578,13 @@ html[data-theme="dark"] .m-talk #waline{
 .m-talk #waline .wl-btn{border-radius:var(--r-sm)}
 .m-talk #waline .wl-power,
 .m-talk #waline .wl-rss{display:none}
-.m-talk #waline .wl-empty{padding:14px 0;font-size:12.5px}
+.m-talk #waline .wl-empty{padding:16px 0;font-size:12.5px;color:var(--ink-3)}
+.m-talk #waline .wl-editor{min-height:5.2em}
+.m-talk #waline .wl-comment-form{padding-bottom:4px}
 .m-talk #waline .wl-comment{border-bottom-color:var(--line)}
+.m-talk #waline .wl-user{display:none}
+.m-talk #waline .wl-comment-actions{margin-top:0}
+.chip .chip-like{margin-left:6px;font-size:10.5px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -1091,6 +1096,32 @@ html[data-theme="dark"] .m-talk #waline{
         (j.data || []).forEach((o, k) => counts.set(keys[i + k], Number(o.reaction0 || 0)));
       } catch (e) {}
     }
+    paintFilterTotals();
+  }
+
+  /* ---------- 把各合集总点赞汇总到筛选栏 ---------- */
+  function paintFilterTotals() {
+    const totals = new Map();
+    counts.forEach((n, key) => {
+      const tag = key.slice(key.lastIndexOf("/") + 1);
+      totals.set(tag, (totals.get(tag) || 0) + n);
+    });
+    [].forEach.call(document.querySelectorAll(".chip[data-tag]"), function (b) {
+      const t = b.dataset.tag;
+      if (t === "全部") return;
+      const n = totals.get(t) || 0;
+      let badge = b.querySelector(".chip-like");
+      if (!n) {
+        if (badge) badge.remove();
+        return;
+      }
+      if (!badge) {
+        badge = document.createElement("span");
+        badge.className = "chip-like";
+        b.appendChild(badge);
+      }
+      badge.textContent = "♥" + n;
+    });
   }
 
   /* ---------- Waline 实例（一个实例，切 path） ---------- */
@@ -1115,7 +1146,7 @@ html[data-theme="dark"] .m-talk #waline{
         meta: ["nick"],
         requiredMeta: ["nick"],
         pageSize: 10,
-        commentSorting: "newest",
+        commentSorting: "latest",
         reaction: false,
         pageview: false,
         imageUploader: false,
@@ -1209,6 +1240,7 @@ html[data-theme="dark"] .m-talk #waline{
       });
       const j = await r.json();
       if (j.errno) throw new Error(j.errmsg || "failed");
+      paintFilterTotals();
     } catch (e) {
       delete likes[key];
       writeJSON(LIKE_KEY, likes);
@@ -1216,6 +1248,7 @@ html[data-theme="dark"] .m-talk #waline{
       btn.classList.remove("on");
       btn.setAttribute("aria-pressed", "false");
       paintChip(btn, prev);
+      paintFilterTotals();
     }
   }
 
@@ -1248,21 +1281,33 @@ html[data-theme="dark"] .m-talk #waline{
     true
   );
 
-  /* ---------- 地区推断（失败就算了） ---------- */
+  /* ---------- 地区推断：服务端读 Vercel 地理头 ---------- */
+  const CN_REGION = {
+    BJ: "北京", TJ: "天津", HE: "河北", SX: "山西", NM: "内蒙古", LN: "辽宁", JL: "吉林",
+    HL: "黑龙江", SH: "上海", JS: "江苏", ZJ: "浙江", AH: "安徽", FJ: "福建", JX: "江西",
+    SD: "山东", HA: "河南", HB: "湖北", HN: "湖南", GD: "广东", GX: "广西", HI: "海南",
+    CQ: "重庆", SC: "四川", GZ: "贵州", YN: "云南", XZ: "西藏", SN: "陕西", GS: "甘肃",
+    QH: "青海", NX: "宁夏", XJ: "新疆", TW: "台湾", HK: "香港", MO: "澳门"
+  };
+  const COUNTRY = {
+    JP: "日本", KR: "韩国", US: "美国", CA: "加拿大", GB: "英国", AU: "澳大利亚",
+    SG: "新加坡", MY: "马来西亚", TH: "泰国", VN: "越南", PH: "菲律宾", DE: "德国",
+    FR: "法国", RU: "俄罗斯", NZ: "新西兰", ID: "印尼", IN: "印度", BR: "巴西"
+  };
+
   let regionTried = false;
   async function guessRegion() {
     if (regionTried || id.region) return;
     regionTried = true;
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 1600);
+    const timer = setTimeout(() => ctl.abort(), 2200);
     try {
-      const r = await fetch("https://qifu-api.baidubce.com/ip/local/geo/v1/district", { signal: ctl.signal });
+      const r = await fetch(SERVER + "/api/geo", { signal: ctl.signal, cache: "no-store" });
       const j = await r.json();
-      const prov = (j && j.data && (j.data.prov || j.data.province)) || "";
-      const short = String(prov).replace(/(省|市|特别行政区|自治区|壮族|回族|维吾尔|自治州)/g, "");
-      if (short) {
-        id.region = short;
-        if (!id.custom) id.nick = short + "网友#" + rnd3();
+      const label = j.country === "CN" ? CN_REGION[j.region] || "" : COUNTRY[j.country] || "";
+      if (label) {
+        id.region = label;
+        if (!id.custom) id.nick = label + "网友#" + rnd3();
         writeJSON(ID_KEY, id);
         applyNick();
       }
