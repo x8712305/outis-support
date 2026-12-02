@@ -156,8 +156,7 @@ window.OS_DATA = {
       "射手"
      ],
      "tags": [
-      "X",
-      "MIKU"
+      "X"
      ],
      "kw": "未来守护者,杰斯,Jayce,js,wlshz,weilaishouhuzhe,jiesi"
     },
@@ -346,8 +345,7 @@ window.OS_DATA = {
       "法师"
      ],
      "tags": [
-      "X",
-      "MIKU"
+      "X"
      ],
      "kw": "灰烬驱魔人,洛克,huijinqumoren,luoke"
     },
@@ -601,7 +599,7 @@ window.OS_DATA = {
       "战士"
      ],
      "tags": [
-      "X"
+      "官方"
      ],
      "kw": "百裂冥犬,纳亚菲利,bailiemingquan,nayafeili"
     },
@@ -642,7 +640,6 @@ window.OS_DATA = {
       "射手"
      ],
      "tags": [
-      "X",
       "MIKU"
      ],
      "kw": "永猎双子,千珏,Kindred,qj,ylsz,yonglieshuangzi,qianjue"
@@ -657,7 +654,7 @@ window.OS_DATA = {
       "法师"
      ],
      "tags": [
-      "X"
+      "RE"
      ],
      "kw": "狂野女猎手,奈德丽,豹女,bn,ndl,kynls,Nidalee,kuangyenvlieshou,naideli,baonv"
     },
@@ -674,6 +671,20 @@ window.OS_DATA = {
       "MIKU"
      ],
      "kw": "生化魔人,扎克,Zac,shenghuamoren,zhake,zk,shmr"
+    },
+    {
+     "name": "魔腾",
+     "title": "永恒梦魇",
+     "alias": "Nocturne",
+     "role": "战士",
+     "roles": [
+      "战士",
+      "刺客"
+     ],
+     "tags": [
+      "X"
+     ],
+     "kw": "永恒梦魇,魔腾,noc,Nocturne,梦魇,my,yhmy,mt,yonghengmengyan,moteng,mengyan"
     }
    ]
   },
@@ -718,8 +729,7 @@ window.OS_DATA = {
       "法师"
      ],
      "tags": [
-      "官方",
-      "SP"
+      "官方"
      ],
      "kw": "英勇投弹手,库奇,飞机,Corki,yingyongtoudanshou,kuqi,feiji,fj,kq,yytds"
     },
@@ -908,7 +918,8 @@ window.OS_DATA = {
      ],
      "tags": [
       "官方",
-      "X"
+      "MIKU",
+      "SP"
      ],
      "kw": "赏金猎人,赏金,厄运小姐,MF,MissFortune,sj,sjlr,eyxj,shangjinlieren,shangjin,eyunxiaojie"
     },
@@ -922,8 +933,7 @@ window.OS_DATA = {
       "刺客"
      ],
      "tags": [
-      "官方",
-      "SP"
+      "官方"
      ],
      "kw": "莎弥拉,沙漠玫瑰,Samira,sml,smmg,shamila,shamomeigui"
     },
@@ -951,6 +961,7 @@ window.OS_DATA = {
      ],
      "tags": [
       "官方",
+      "X",
       "SP"
      ],
      "kw": "残月之肃,厄斐琉斯,Aphelios,efls,cyzs,canyuezhisu,efeiliusi"
@@ -964,7 +975,8 @@ window.OS_DATA = {
       "射手"
      ],
      "tags": [
-      "官方"
+      "X",
+      "MIKU"
      ],
      "kw": "复仇之矛,卡莉丝塔,Kalista,fczm,klst,fuchouzhimao,kalisita"
     },
@@ -978,7 +990,7 @@ window.OS_DATA = {
       "刺客"
      ],
      "tags": [
-      "RE"
+      "X"
      ],
      "kw": "暗夜猎手,薇恩,vn,Vayne,ve,ayls,anyelieshou,weien"
     },
@@ -992,7 +1004,7 @@ window.OS_DATA = {
       "法师"
      ],
      "tags": [
-      "官方"
+      "RE"
      ],
      "kw": "戏命师,烬,Jhin,j,xms,ximingshi,jin"
     },
@@ -1005,7 +1017,7 @@ window.OS_DATA = {
       "射手"
      ],
      "tags": [
-      "官方"
+      "RE"
      ],
      "kw": "荣耀行刑官,德莱文,Draven,rongyaoxingxingguan,delaiwen,ryxxg,dlw"
     },
