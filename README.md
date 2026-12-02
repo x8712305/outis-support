@@ -32,6 +32,18 @@ files/         页面右上角「文件下载」提供的插件文件
 
 把文件放进 `files/` 目录，再往 `FILES` 里加一行即可。
 
+## 评论与合集点赞
+
+英雄详情弹层里可以针对「某个英雄 + 某个支持来源」独立评论，也能给该合集点赞。
+
+- 数据路径：`/c/{alias}/{tag}`，例如 `/c/Jayce/MIKU`，评论和点赞都挂在这个路径上
+- 服务端：Waline（`https://outis-comment.vercel.app`），数据存在 Neon PostgreSQL
+- 点赞计数用 Waline 的 `article` 计数器（`reaction0`），一次批量拉全站，汇总后显示在筛选栏
+- 昵称默认按访问者省份生成（`山西网友#417` 这种），拿不到地区就随机生成；输入框里可以随时改
+- 头像默认隐藏：不带邮箱时所有人都是同一张默认图，没有区分意义
+
+管理后台：`https://outis-comment.vercel.app/ui`（管理员账号 `541412316@qq.com`）。
+
 ## 图标来源
 
 - 主：`https://game.gtimg.cn/images/lol/act/img/champion/{alias}.png`（腾讯官方，国内访问快）
