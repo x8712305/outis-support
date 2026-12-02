@@ -1543,7 +1543,7 @@ html[data-theme="dark"] .talk{
           const wrap = document.createElement("div");
           const data = Object.assign({ _tag: target }, j.data || {});
           wrap.innerHTML = itemHtml(data);
-          box.insertBefore(wrap.firstChild, box.firstChild);
+          box.appendChild(wrap.firstChild);
           const cnt = box.querySelectorAll(".tk-item").length;
           setTalkCount(cnt + " 条");
         }
