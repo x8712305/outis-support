@@ -1237,8 +1237,7 @@ html[data-theme="dark"] .talk{
       const html = tagsByCount(c)
         .map(function (t) {
           const n = counts.get(c.alias + "/" + t) || 0;
-          return '<span class="tag" data-t="' + t + '" title="' + t + " · " + n + ' 赞">' + t +
-            (n ? '<i class="t-like">' + fmtShort(n) + "</i>" : "") + "</span>";
+          return '<span class="tag" data-t="' + t + '" title="' + t + (n ? " · " + n + " 赞" : "") + '">' + t + "</span>";
         })
         .join("");
       if (box.getAttribute("data-sig") !== html) {
@@ -1450,7 +1449,7 @@ html[data-theme="dark"] .talk{
         })
       );
       if (my !== talkSeq) return;
-      const all = [].concat.apply([], batches).sort((a, b) => ts(b) - ts(a));
+      const all = [].concat.apply([], batches).sort((a, b) => ts(a) - ts(b));
       renderTalk(all);
     } catch (e) {
       if (my !== talkSeq) return;
