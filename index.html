@@ -269,12 +269,14 @@ html:not([data-theme="dark"]) .ico-moon{display:none}
 .tag[data-t="RE"]{color:#5b6f8c;background:rgba(91,111,140,.11);border-color:rgba(91,111,140,.22)}
 .tag[data-t="SP"]{color:#7a5aa8;background:rgba(122,90,168,.11);border-color:rgba(122,90,168,.22)}
 .tag[data-t="ARDENT"]{color:#c33d70;background:rgba(195,61,112,.10);border-color:rgba(195,61,112,.22)}
+.tag[data-t="PT"]{color:#3d8f5c;background:rgba(61,143,92,.10);border-color:rgba(61,143,92,.22)}
 html[data-theme="dark"] .tag[data-t="官方"]{color:#ef7d70;background:rgba(239,125,112,.13);border-color:rgba(239,125,112,.24)}
 html[data-theme="dark"] .tag[data-t="MIKU"]{color:#4fd0c8;background:rgba(79,208,200,.12);border-color:rgba(79,208,200,.24)}
 html[data-theme="dark"] .tag[data-t="X"]{color:#e0b055;background:rgba(224,176,85,.12);border-color:rgba(224,176,85,.24)}
 html[data-theme="dark"] .tag[data-t="RE"]{color:#8fa6c4;background:rgba(143,166,196,.12);border-color:rgba(143,166,196,.24)}
 html[data-theme="dark"] .tag[data-t="SP"]{color:#a98cd8;background:rgba(169,140,216,.13);border-color:rgba(169,140,216,.24)}
 html[data-theme="dark"] .tag[data-t="ARDENT"]{color:#f07ba6;background:rgba(240,123,166,.13);border-color:rgba(240,123,166,.24)}
+html[data-theme="dark"] .tag[data-t="PT"]{color:#5fc98a;background:rgba(95,201,138,.12);border-color:rgba(95,201,138,.24)}
 
 .empty{
   grid-column:1/-1;padding:56px 0;text-align:center;color:var(--ink-3);
@@ -631,7 +633,7 @@ html[data-theme="dark"] .modal-top h3{color:#ffffff}
 
   var DATA = window.OS_DATA || { positions: [] };
   var CDN = "https://game.gtimg.cn/images/lol/act/img/champion/";
-  var ALL_TAGS = ["官方", "MIKU", "X", "RE", "SP", "ARDENT"];
+  var ALL_TAGS = ["官方", "MIKU", "X", "RE", "SP", "ARDENT", "PT"];
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var board = $("#board");

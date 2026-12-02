@@ -446,6 +446,20 @@ window.OS_DATA = {
       "MIKU"
      ],
      "kw": "元素女皇,奇亚娜,qyn,ysnh,Qiyana,yuansunvhuang,qiyana"
+    },
+    {
+     "name": "加里奥",
+     "title": "正义巨像",
+     "alias": "Galio",
+     "role": "坦克",
+     "roles": [
+      "坦克",
+      "法师"
+     ],
+     "tags": [
+      "PT"
+     ],
+     "kw": "正义巨像,加里奥,Galio,jla,zyjx,zhengyijuxiang,jialiao"
     }
    ]
   },
@@ -1101,6 +1115,34 @@ window.OS_DATA = {
       "MIKU"
      ],
      "kw": "唤潮鲛姬,鲛姬,娜美,nm,jj,hcjj,Nami,huanchaojiaoji,jiaoji,namei"
+    },
+    {
+     "name": "塔里克",
+     "title": "瓦洛兰之盾",
+     "alias": "Taric",
+     "role": "辅助",
+     "roles": [
+      "辅助",
+      "坦克"
+     ],
+     "tags": [
+      "PT"
+     ],
+     "kw": "瓦洛兰之盾,塔里克,宝石,bs,tlk,wllzd,Taric,waluolanzhidun,talike,baoshi"
+    },
+    {
+     "name": "米利欧",
+     "title": "明烛",
+     "alias": "Milio",
+     "role": "辅助",
+     "roles": [
+      "辅助",
+      "法师"
+     ],
+     "tags": [
+      "PT"
+     ],
+     "kw": "明烛,米利欧,mingzhu,miliou"
     }
    ]
   }
