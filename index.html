@@ -263,22 +263,23 @@ html:not([data-theme="dark"]) .ico-moon{display:none}
   font-size:11px;line-height:1.8;font-weight:650;
   padding:0 7px;border-radius:5px;
   letter-spacing:.01em;white-space:nowrap;
-  border:1px solid transparent;
+  color:var(--tc,inherit);background:var(--tb,transparent);
+  border:1px solid var(--tl,transparent);
 }
-.tag[data-t="官方"]{color:#c0392b;background:rgba(192,57,43,.10);border-color:rgba(192,57,43,.20)}
-.tag[data-t="MIKU"]{color:#1a9a94;background:rgba(26,154,148,.10);border-color:rgba(26,154,148,.22)}
-.tag[data-t="X"]{color:#b8821c;background:rgba(184,130,28,.11);border-color:rgba(184,130,28,.22)}
-.tag[data-t="RE"]{color:#5b6f8c;background:rgba(91,111,140,.11);border-color:rgba(91,111,140,.22)}
-.tag[data-t="SP"]{color:#7a5aa8;background:rgba(122,90,168,.11);border-color:rgba(122,90,168,.22)}
-.tag[data-t="ARDENT"]{color:#c33d70;background:rgba(195,61,112,.10);border-color:rgba(195,61,112,.22)}
-.tag[data-t="PT"]{color:#3d8f5c;background:rgba(61,143,92,.10);border-color:rgba(61,143,92,.22)}
-html[data-theme="dark"] .tag[data-t="官方"]{color:#ef7d70;background:rgba(239,125,112,.13);border-color:rgba(239,125,112,.24)}
-html[data-theme="dark"] .tag[data-t="MIKU"]{color:#4fd0c8;background:rgba(79,208,200,.12);border-color:rgba(79,208,200,.24)}
-html[data-theme="dark"] .tag[data-t="X"]{color:#e0b055;background:rgba(224,176,85,.12);border-color:rgba(224,176,85,.24)}
-html[data-theme="dark"] .tag[data-t="RE"]{color:#8fa6c4;background:rgba(143,166,196,.12);border-color:rgba(143,166,196,.24)}
-html[data-theme="dark"] .tag[data-t="SP"]{color:#a98cd8;background:rgba(169,140,216,.13);border-color:rgba(169,140,216,.24)}
-html[data-theme="dark"] .tag[data-t="ARDENT"]{color:#f07ba6;background:rgba(240,123,166,.13);border-color:rgba(240,123,166,.24)}
-html[data-theme="dark"] .tag[data-t="PT"]{color:#5fc98a;background:rgba(95,201,138,.12);border-color:rgba(95,201,138,.24)}
+.tag[data-t="官方"],.tpick[data-t="官方"]{--tc:#c0392b;--tb:rgba(192,57,43,.10);--tl:rgba(192,57,43,.20)}
+.tag[data-t="MIKU"],.tpick[data-t="MIKU"]{--tc:#1a9a94;--tb:rgba(26,154,148,.10);--tl:rgba(26,154,148,.22)}
+.tag[data-t="X"],.tpick[data-t="X"]{--tc:#b8821c;--tb:rgba(184,130,28,.11);--tl:rgba(184,130,28,.22)}
+.tag[data-t="RE"],.tpick[data-t="RE"]{--tc:#5b6f8c;--tb:rgba(91,111,140,.11);--tl:rgba(91,111,140,.22)}
+.tag[data-t="SP"],.tpick[data-t="SP"]{--tc:#7a5aa8;--tb:rgba(122,90,168,.11);--tl:rgba(122,90,168,.22)}
+.tag[data-t="ARDENT"],.tpick[data-t="ARDENT"]{--tc:#c33d70;--tb:rgba(195,61,112,.10);--tl:rgba(195,61,112,.22)}
+.tag[data-t="PT"],.tpick[data-t="PT"]{--tc:#3d8f5c;--tb:rgba(61,143,92,.10);--tl:rgba(61,143,92,.22)}
+html[data-theme="dark"] .tag[data-t="官方"],html[data-theme="dark"] .tpick[data-t="官方"]{--tc:#ef7d70;--tb:rgba(239,125,112,.13);--tl:rgba(239,125,112,.24)}
+html[data-theme="dark"] .tag[data-t="MIKU"],html[data-theme="dark"] .tpick[data-t="MIKU"]{--tc:#4fd0c8;--tb:rgba(79,208,200,.12);--tl:rgba(79,208,200,.24)}
+html[data-theme="dark"] .tag[data-t="X"],html[data-theme="dark"] .tpick[data-t="X"]{--tc:#e0b055;--tb:rgba(224,176,85,.12);--tl:rgba(224,176,85,.24)}
+html[data-theme="dark"] .tag[data-t="RE"],html[data-theme="dark"] .tpick[data-t="RE"]{--tc:#8fa6c4;--tb:rgba(143,166,196,.12);--tl:rgba(143,166,196,.24)}
+html[data-theme="dark"] .tag[data-t="SP"],html[data-theme="dark"] .tpick[data-t="SP"]{--tc:#a98cd8;--tb:rgba(169,140,216,.13);--tl:rgba(169,140,216,.24)}
+html[data-theme="dark"] .tag[data-t="ARDENT"],html[data-theme="dark"] .tpick[data-t="ARDENT"]{--tc:#f07ba6;--tb:rgba(240,123,166,.13);--tl:rgba(240,123,166,.24)}
+html[data-theme="dark"] .tag[data-t="PT"],html[data-theme="dark"] .tpick[data-t="PT"]{--tc:#5fc98a;--tb:rgba(95,201,138,.12);--tl:rgba(95,201,138,.24)}
 
 .empty{
   grid-column:1/-1;padding:56px 0;text-align:center;color:var(--ink-3);
@@ -505,13 +506,44 @@ html[data-theme="dark"] .modal-top h3{color:#ffffff}
 </style>
 <link rel="stylesheet" href="vendor/waline.css">
 <style>
-/* ---- 留言区 ---- */
-.talk{margin:clamp(44px,6vw,76px) 0 0;padding-top:clamp(26px,3.2vw,40px);border-top:1px solid var(--line)}
-.talk-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;flex-wrap:wrap}
-.talk-title{margin:0;font-size:clamp(17px,1.5vw,20px);font-weight:700;letter-spacing:.01em;color:var(--ink)}
-.talk-sub{font-size:12.5px;color:var(--ink-3)}
-.talk #waline{
-  --waline-font-size:14.5px;
+/* ============ 弹层：合集选择 + 评论 ============ */
+.modal-card{width:min(430px,100%);display:flex;flex-direction:column;max-height:calc(100vh - 40px)}
+.modal-banner{flex:0 0 auto}
+.modal-box{flex:1 1 auto;min-height:0;overflow-y:auto;padding-bottom:22px}
+
+/* 合集标签：左侧选中、右侧点赞 */
+.tpick{
+  display:inline-flex;align-items:center;border-radius:999px;overflow:hidden;
+  border:1px solid var(--tl);color:var(--tc);background:var(--tb);
+  font-size:11px;font-weight:650;line-height:1;
+  transition:box-shadow var(--ease);
+}
+.tpick.is-on{box-shadow:0 0 0 1.6px var(--tc)}
+.tpick-sel{
+  border:0;background:none;color:inherit;font:inherit;font-weight:inherit;
+  padding:5px 8px 5px 9px;cursor:pointer;letter-spacing:.01em;
+}
+.tpick-sel:focus-visible{outline:2px solid var(--tc);outline-offset:-2px}
+.tpick-like{
+  display:inline-flex;align-items:center;gap:3px;
+  border:0;border-left:1px solid var(--tl);background:none;color:inherit;
+  font:inherit;font-size:10.5px;font-weight:700;
+  padding:5px 7px;cursor:pointer;
+  transition:opacity var(--ease);
+}
+.tpick-like svg{width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2;transition:fill var(--ease)}
+.tpick-like:hover{opacity:.78}
+.tpick-like.on{cursor:default}
+.tpick-like.on svg{fill:currentColor}
+.tpick-like b{font-variant-numeric:tabular-nums;font-weight:700}
+
+/* 评论区 */
+.m-talk{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.m-talk-head{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.m-talk-title{font-size:11px;font-weight:650;letter-spacing:.02em;color:var(--ink-3)}
+.m-talk-title b{color:var(--ink-2);font-weight:700}
+.m-talk #waline{
+  --waline-font-size:13.5px;
   --waline-theme-color:var(--accent);
   --waline-active-color:#a5301f;
   --waline-color:var(--ink);
@@ -529,22 +561,25 @@ html[data-theme="dark"] .modal-top h3{color:#ffffff}
   --waline-disable-color:var(--ink-3);
   --waline-code-bg-color:#23262d;
   --waline-bq-color:var(--panel-2);
+  --waline-avatar-size:2rem;
   font-family:var(--font);
 }
-html[data-theme="dark"] .talk #waline{
+html[data-theme="dark"] .m-talk #waline{
   --waline-active-color:#f0897c;
   --waline-light-grey:#8b9099;
   --waline-dark-grey:#b6bbc4;
 }
-/* 全局禁选时，评论区的输入框必须可编辑 */
-.talk #waline input,
-.talk #waline textarea,
-.talk #waline .wl-editor,
-.talk #waline .wl-editor *{-webkit-user-select:text;user-select:text}
-.talk #waline .wl-btn{border-radius:var(--r-sm)}
-.talk #waline .wl-panel{border-radius:var(--r-md);box-shadow:none;border-color:var(--line)}
-.talk #waline .wl-comment{border-radius:var(--r-md)}
-.talk #waline .wl-power{opacity:.45;font-size:11px}
+/* 全局禁选时输入框必须可编辑 */
+.m-talk #waline input,
+.m-talk #waline textarea,
+.m-talk #waline .wl-editor,
+.m-talk #waline .wl-editor *{-webkit-user-select:text;user-select:text}
+.m-talk #waline .wl-panel{border-radius:var(--r-md);box-shadow:none;border-color:var(--line)}
+.m-talk #waline .wl-btn{border-radius:var(--r-sm)}
+.m-talk #waline .wl-power,
+.m-talk #waline .wl-rss{display:none}
+.m-talk #waline .wl-empty{padding:14px 0;font-size:12.5px}
+.m-talk #waline .wl-comment{border-bottom-color:var(--line)}
 </style>
 </head>
 <body>
@@ -612,17 +647,6 @@ html[data-theme="dark"] .talk #waline{
 <main class="wrap board" id="board"></main>
 
 <div class="wrap">
-  <section class="talk" id="talk" aria-labelledby="talkTitle">
-    <div class="talk-head">
-      <h2 class="talk-title" id="talkTitle">留言</h2>
-      <span class="talk-sub">说点什么，或者报一个 Bug</span>
-    </div>
-    <div id="waline"></div>
-    <noscript><p class="talk-sub">留言区需要启用 JavaScript。</p></noscript>
-  </section>
-</div>
-
-<div class="wrap">
   <footer class="site-foot">
     <span class="right">Powered by OS Core</span>
   </footer>
@@ -651,6 +675,12 @@ html[data-theme="dark"] .talk #waline{
       <div class="modal-sec">
         <span class="modal-label">支持来源</span>
         <div class="modal-chips" id="mTags"></div>
+      </div>
+      <div class="m-talk">
+        <div class="m-talk-head">
+          <span class="m-talk-title">合集评论 · <b id="mTalkTag">—</b></span>
+        </div>
+        <div id="waline"></div>
       </div>
     </div>
   </div>
@@ -878,12 +908,18 @@ html[data-theme="dark"] .talk #waline{
     $("#mRoles").innerHTML = (c.roles || []).map(function (r) {
       return '<span class="tag role">' + r + "</span>";
     }).join("") || '<span class="tag role">—</span>';
-    $("#mTags").innerHTML = c.tags.map(function (t) {
-      return '<span class="tag" data-t="' + t + '">' + t + "</span>";
-    }).join("");
+    if (window.Talk) {
+      window.Talk.open({ alias: c.alias, name: c.name, tags: c.tags || [] });
+    } else {
+      $("#mTags").innerHTML = (c.tags || []).map(function (t) {
+        return '<span class="tag" data-t="' + t + '">' + t + "</span>";
+      }).join("");
+    }
     lastFocus = document.activeElement;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
+    var mbox = $(".modal-box", modal);
+    if (mbox) mbox.scrollTop = 0;
     $(".modal-close", modal).focus();
   }
 
@@ -989,39 +1025,264 @@ html[data-theme="dark"] .talk #waline{
 <script type="module">
   import { init } from "./vendor/waline.js";
 
-  try {
-    init({
-      el: "#waline",
-      serverURL: "https://outis-comment.vercel.app",
-      lang: "zh-CN",
-      dark: false,
-      login: "disable",
-      requiredMeta: ["nick"],
-      pageSize: 20,
-      commentSorting: "newest",
-      reaction: true,
-      pageview: false,
-      imageUploader: false,
-      search: false,
-      emoji: false,
-      noCopyright: true,
-      meta: ["nick", "mail", "link"],
-      locale: {
-        placeholder: "留下你的想法，支持 Markdown…",
-        sofa: "还没有留言，来坐第一个沙发。",
-        nick: "昵称",
-        mail: "邮箱（不会被公开）",
-        link: "网站（可选）",
-        reaction0: "支持一下",
-        reaction1: "已支持",
-        submit: "发送",
-      },
-    });
-  } catch (e) {
-    var box = document.getElementById("waline");
-    if (box) box.innerHTML = '<p class="talk-sub">留言区加载失败，稍后刷新试试。</p>';
-    console.error(e);
+  const SERVER = "https://outis-comment.vercel.app";
+  const ID_KEY = "outis_identity_v1";
+  const LIKE_KEY = "outis_likes_v1";
+
+  /* ---------- 身份：默认随机昵称，能判断省份就用「X网友#123」 ---------- */
+  const ADJ = ["夜行", "沉默", "迟到", "暴躁", "冷静", "路过", "断线", "裸装", "残血", "挂机", "不在线", "很急"];
+  const NOUN = ["召唤师", "玩家", "峡谷旅人", "提莫", "小兵", "防御塔", "打野", "辅助", "上单", "射手"];
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const rnd3 = () => String(Math.floor(Math.random() * 900) + 100);
+  const randomNick = () => pick(ADJ) + pick(NOUN) + "#" + rnd3();
+
+  function readJSON(k, d) {
+    try {
+      const v = JSON.parse(localStorage.getItem(k));
+      return v || d;
+    } catch (e) {
+      return d;
+    }
   }
+  function writeJSON(k, v) {
+    try {
+      localStorage.setItem(k, JSON.stringify(v));
+    } catch (e) {}
+  }
+
+  let id = readJSON(ID_KEY, null);
+  if (!id || !id.nick) {
+    id = { uid: Math.random().toString(36).slice(2, 10), nick: randomNick(), custom: false, region: "" };
+    writeJSON(ID_KEY, id);
+  }
+
+  const likes = readJSON(LIKE_KEY, {});
+  const likeKey = (a, t) => a + "/" + t;
+  const isLiked = (a, t) => !!likes[likeKey(a, t)];
+
+  /* ---------- 点赞计数（一次批量拉全站） ---------- */
+  const counts = new Map();
+  let countsLoaded = false;
+
+  async function loadCounts() {
+    if (countsLoaded) return;
+    countsLoaded = true;
+    const D = window.OS_DATA;
+    if (!D) return;
+    const keys = [], paths = [];
+    D.positions.forEach((p) =>
+      p.champions.forEach((c) =>
+        c.tags.forEach((t) => {
+          keys.push(c.alias + "/" + t);
+          paths.push("/c/" + c.alias + "/" + t);
+        })
+      )
+    );
+    const SIZE = 80;
+    for (let i = 0; i < paths.length; i += SIZE) {
+      const ps = paths.slice(i, i + SIZE);
+      const ts = ps.map(() => "reaction0");
+      const url =
+        SERVER + "/api/article?path=" + encodeURIComponent(ps.join(",")) +
+        "&type=" + encodeURIComponent(ts.join(",")) + "&lang=zh-CN";
+      try {
+        const r = await fetch(url);
+        const j = await r.json();
+        (j.data || []).forEach((o, k) => counts.set(keys[i + k], Number(o.reaction0 || 0)));
+      } catch (e) {}
+    }
+  }
+
+  /* ---------- Waline 实例（一个实例，切 path） ---------- */
+  let waline = null;
+
+  function applyNick() {
+    const el = document.querySelector('#waline input[name="nick"]');
+    if (!el || el.value === id.nick) return;
+    el.value = id.nick;
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  function mount(path) {
+    if (!waline) {
+      waline = init({
+        el: "#waline",
+        serverURL: SERVER,
+        path: path,
+        lang: "zh-CN",
+        dark: false,
+        login: "disable",
+        meta: ["nick"],
+        requiredMeta: ["nick"],
+        pageSize: 10,
+        commentSorting: "newest",
+        reaction: false,
+        pageview: false,
+        imageUploader: false,
+        search: false,
+        emoji: false,
+        noCopyright: true,
+        noRss: true,
+        locale: {
+          placeholder: "就这个合集说点什么…",
+          nick: "昵称（可改）",
+          sofa: "还没有人评论，来说第一句。",
+          submit: "发送",
+          refresh: "刷新"
+        }
+      });
+    } else {
+      waline.update({ path: path });
+    }
+    setTimeout(applyNick, 0);
+    setTimeout(applyNick, 200);
+  }
+
+  /* ---------- 合集标签 ---------- */
+  let curChamp = null;
+  const tagBox = () => document.getElementById("mTags");
+
+  function paintChip(btn, n) {
+    const b = btn.querySelector("b");
+    if (b) b.textContent = n;
+  }
+
+  function heartSvg() {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4l-1.5-1.35C5.6 14.7 2.5 11.9 2.5 8.6 2.5 5.8 4.7 3.6 7.5 3.6c1.6 0 3.1.75 4.5 2.35C13.4 4.35 14.9 3.6 16.5 3.6c2.8 0 5 2.2 5 5 0 3.3-3.1 6.1-8 10.45L12 20.4z"/></svg>';
+  }
+
+  function renderChips(champ) {
+    const box = tagBox();
+    if (!box) return;
+    box.innerHTML = (champ.tags || [])
+      .map(function (t) {
+        const n = counts.get(champ.alias + "/" + t) || 0;
+        const on = isLiked(champ.alias, t);
+        return (
+          '<div class="tpick" data-t="' + t + '">' +
+          '<button class="tpick-sel" type="button" aria-label="查看 ' + t + ' 合集评论">' + t + "</button>" +
+          '<button class="tpick-like' + (on ? " on" : "") + '" type="button" aria-pressed="' + on +
+          '" aria-label="给 ' + t + ' 合集点赞">' + heartSvg() + "<b>" + n + "</b></button>" +
+          "</div>"
+        );
+      })
+      .join("");
+  }
+
+  function refreshChipCounts(champ) {
+    const box = tagBox();
+    if (!box) return;
+    [].forEach.call(box.querySelectorAll(".tpick"), function (chip) {
+      const n = counts.get(champ.alias + "/" + chip.dataset.t) || 0;
+      const btn = chip.querySelector(".tpick-like");
+      if (btn) paintChip(btn, n);
+    });
+  }
+
+  function selectTag(champ, tag) {
+    const box = tagBox();
+    if (box) {
+      [].forEach.call(box.querySelectorAll(".tpick"), function (el) {
+        el.classList.toggle("is-on", el.dataset.t === tag);
+      });
+    }
+    const lbl = document.getElementById("mTalkTag");
+    if (lbl) lbl.textContent = tag;
+    mount("/c/" + champ.alias + "/" + tag);
+  }
+
+  async function like(champ, tag, btn) {
+    if (isLiked(champ.alias, tag)) return;
+    const key = champ.alias + "/" + tag;
+    const prev = counts.get(key) || 0;
+    likes[key] = 1;
+    writeJSON(LIKE_KEY, likes);
+    counts.set(key, prev + 1);
+    btn.classList.add("on");
+    btn.setAttribute("aria-pressed", "true");
+    paintChip(btn, prev + 1);
+    try {
+      const r = await fetch(SERVER + "/api/article?lang=zh-CN", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ path: "/c/" + champ.alias + "/" + tag, type: "reaction0", action: "inc" })
+      });
+      const j = await r.json();
+      if (j.errno) throw new Error(j.errmsg || "failed");
+    } catch (e) {
+      delete likes[key];
+      writeJSON(LIKE_KEY, likes);
+      counts.set(key, prev);
+      btn.classList.remove("on");
+      btn.setAttribute("aria-pressed", "false");
+      paintChip(btn, prev);
+    }
+  }
+
+  /* ---------- 事件 ---------- */
+  document.addEventListener("click", function (e) {
+    const chip = e.target.closest(".tpick");
+    if (!chip || !curChamp) return;
+    const tag = chip.dataset.t;
+    if (e.target.closest(".tpick-like")) {
+      e.preventDefault();
+      like(curChamp, tag, e.target.closest(".tpick-like"));
+      return;
+    }
+    if (e.target.closest(".tpick-sel")) selectTag(curChamp, tag);
+  });
+
+  document.addEventListener(
+    "input",
+    function (e) {
+      const el = e.target;
+      if (el && el.name === "nick" && el.closest("#waline")) {
+        const v = el.value.trim();
+        if (v && v !== id.nick) {
+          id.nick = v;
+          id.custom = true;
+          writeJSON(ID_KEY, id);
+        }
+      }
+    },
+    true
+  );
+
+  /* ---------- 地区推断（失败就算了） ---------- */
+  let regionTried = false;
+  async function guessRegion() {
+    if (regionTried || id.region) return;
+    regionTried = true;
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 1600);
+    try {
+      const r = await fetch("https://qifu-api.baidubce.com/ip/local/geo/v1/district", { signal: ctl.signal });
+      const j = await r.json();
+      const prov = (j && j.data && (j.data.prov || j.data.province)) || "";
+      const short = String(prov).replace(/(省|市|特别行政区|自治区|壮族|回族|维吾尔|自治州)/g, "");
+      if (short) {
+        id.region = short;
+        if (!id.custom) id.nick = short + "网友#" + rnd3();
+        writeJSON(ID_KEY, id);
+        applyNick();
+      }
+    } catch (e) {} finally {
+      clearTimeout(timer);
+    }
+  }
+
+  /* ---------- 对外接口 ---------- */
+  window.Talk = {
+    open: async function (champ) {
+      curChamp = champ;
+      renderChips(champ);
+      const first = (champ.tags || [])[0] || "官方";
+      selectTag(champ, first);
+      guessRegion();
+      await loadCounts();
+      if (curChamp === champ) refreshChipCounts(champ);
+    }
+  };
 </script>
 <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <script>
