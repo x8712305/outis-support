@@ -1,6 +1,6 @@
 /* OS英雄支持列表 · 数据源：腾讯英雄联盟官方英雄库 */
 window.OS_DATA = {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "positions": [
   {
    "pos": "上单",
