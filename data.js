@@ -244,6 +244,20 @@ window.OS_DATA = {
       "MIKU"
      ],
      "kw": "迷失之牙,纳尔,Gnar,ne,mszy,mishizhiya,naer"
+    },
+    {
+     "name": "孙悟空",
+     "title": "齐天大圣",
+     "alias": "MonkeyKing",
+     "role": "战士",
+     "roles": [
+      "战士",
+      "坦克"
+     ],
+     "tags": [
+      "PT"
+     ],
+     "kw": "齐天大圣,孙悟空,MonkeyKing,猴子,hz,qtds,swk,qitiandasheng,sunwukong,houzi"
     }
    ]
   },
@@ -529,6 +543,20 @@ window.OS_DATA = {
       "MIKU"
      ],
      "kw": "不祥之刃,卡特琳娜,卡特,kt,ktln,bxzr,不详,bx,Katarina,buxiangzhiren,katelinna,kate,buxiang"
+    },
+    {
+     "name": "阿克尚",
+     "title": "影哨",
+     "alias": "Akshan",
+     "role": "射手",
+     "roles": [
+      "射手",
+      "刺客"
+     ],
+     "tags": [
+      "PT"
+     ],
+     "kw": "影哨,阿克尚,阿克,阿,yingshao,akeshang,ake,a"
     }
    ]
   },
@@ -863,7 +891,8 @@ window.OS_DATA = {
      "tags": [
       "官方",
       "RE",
-      "SP"
+      "SP",
+      "PT"
      ],
      "kw": "探险家,伊泽瑞尔,ez,Ezreal,tanxianjia,yizeruier,txj,yzrr"
     },
@@ -1171,7 +1200,8 @@ window.OS_DATA = {
       "刺客"
      ],
      "tags": [
-      "官方"
+      "官方",
+      "PT"
      ],
      "kw": "血港鬼影,派克,pk,xggy,Pyke,xuegangguiying,paike"
     },
