@@ -157,7 +157,8 @@ window.OS_DATA = {
       "射手"
      ],
      "tags": [
-      "X"
+      "X",
+      "MIKU"
      ],
      "kw": "未来守护者,杰斯,Jayce,js,wlshz,weilaishouhuzhe,jiesi"
     },
@@ -229,6 +230,20 @@ window.OS_DATA = {
       "SP"
      ],
      "kw": "灵罗娃娃,格温,灵,娃wa,gw,Gw,,lingluowawa,gewen,ling,wa"
+    },
+    {
+     "name": "纳尔",
+     "title": "迷失之牙",
+     "alias": "Gnar",
+     "role": "战士",
+     "roles": [
+      "战士",
+      "坦克"
+     ],
+     "tags": [
+      "MIKU"
+     ],
+     "kw": "迷失之牙,纳尔,Gnar,ne,mszy,mishizhiya,naer"
     }
    ]
   },
@@ -500,6 +515,20 @@ window.OS_DATA = {
       "SP"
      ],
      "kw": "诺克萨斯统领,乌鸦,斯维因,swy,wy,nksstl,Swain,nuokesasitongling,wuya,siweiyin"
+    },
+    {
+     "name": "卡特琳娜",
+     "title": "不祥之刃",
+     "alias": "Katarina",
+     "role": "刺客",
+     "roles": [
+      "刺客",
+      "法师"
+     ],
+     "tags": [
+      "MIKU"
+     ],
+     "kw": "不祥之刃,卡特琳娜,卡特,kt,ktln,bxzr,不详,bx,Katarina,buxiangzhiren,katelinna,kate,buxiang"
     }
    ]
   },
@@ -817,7 +846,8 @@ window.OS_DATA = {
       "法师"
      ],
      "tags": [
-      "官方"
+      "官方",
+      "MIKU"
      ],
      "kw": "虚空之女,卡莎,ks,xkzn,Kaisa,xukongzhinv,kasha"
     },
@@ -902,7 +932,8 @@ window.OS_DATA = {
      ],
      "tags": [
       "官方",
-      "X"
+      "X",
+      "MIKU"
      ],
      "kw": "祖安花火,泽丽,zeri,Zeri,zuanhuahuo,zeli"
     },
