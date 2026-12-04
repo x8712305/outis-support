@@ -262,6 +262,248 @@ window.OS_DATA = {
    ]
   },
   {
+   "pos": "打野",
+   "en": "JG",
+   "champions": [
+    {
+     "name": "赫卡里姆",
+     "title": "战争之影",
+     "alias": "Hecarim",
+     "role": "战士",
+     "roles": [
+      "战士",
+      "坦克"
+     ],
+     "tags": [
+      "官方"
+     ],
+     "kw": "战争之影,赫卡里姆,人马,Hecarim,rm,zzzy,hlkm,zhanzhengzhiying,hekalimu,renma"
+    },
+    {
+     "name": "易",
+     "title": "无极剑圣",
+     "alias": "MasterYi",
+     "role": "战士",
+     "roles": [
+      "战士",
+      "刺客"
+     ],
+     "tags": [
+      "官方"
+     ],
+     "kw": "无极剑圣,易,剑圣,js,y,wjjs,MasterYi,wujijiansheng,yi,jiansheng"
+    },
+    {
+     "name": "卑尔维斯",
+     "title": "虚空女皇",
+     "alias": "Belveth",
+     "role": "战士",
+     "roles": [
+      "战士"
+     ],
+     "tags": [
+      "官方",
+      "MIKU"
+     ],
+     "kw": "虚空女皇,Belveth,卑尔维斯,xukongnvhuang,beierweisi"
+    },
+    {
+     "name": "莉莉娅",
+     "title": "含羞蓓蕾",
+     "alias": "Lillia",
+     "role": "战士",
+     "roles": [
+      "战士",
+      "法师"
+     ],
+     "tags": [
+      "官方"
+     ],
+     "kw": "含羞蓓蕾,莉莉娅,小鹿,lly,hxbl,Lillia,hanxiubeilei,liliya,xiaolu"
+    },
+    {
+     "name": "伊芙琳",
+     "title": "痛苦之拥",
+     "alias": "Evelynn",
+     "role": "刺客",
+     "roles": [
+      "刺客",
+      "法师"
+     ],
+     "tags": [
+      "官方"
+     ],
+     "kw": "痛苦之拥,伊芙琳,寡妇,Evelynn,tongkuzhiyong,yifulin,guafu,gf,tkzy,yfl"
+    },
+    {
+     "name": "卡尔萨斯",
+     "title": "死亡颂唱者",
+     "alias": "Karthus",
+     "role": "法师",
+     "roles": [
+      "法师"
+     ],
+     "tags": [
+      "官方"
+     ],
+     "kw": "死亡颂唱者,卡尔萨斯,死歌,Karthus,sg,kess,swscz,siwangsongchangzhe,kaersasi,sige"
+    },
+    {
+     "name": "李青",
+     "title": "盲僧",
+     "alias": "LeeSin",
+     "role": "战士",
+     "roles": [
+      "战士",
+      "刺客"
+     ],
+     "tags": [
+      "X",
+      "MIKU"
+     ],
+     "kw": "盲僧,瞎子,李青,lq,xz,ms,LeeSin,mangseng,xiazi,liqing"
+    },
+    {
+     "name": "格雷福斯",
+     "title": "法外狂徒",
+     "alias": "Graves",
+     "role": "射手",
+     "roles": [
+      "射手"
+     ],
+     "tags": [
+      "X",
+      "MIKU"
+     ],
+     "kw": "法外狂徒,格雷福斯,男枪,Graves,nq,glfs,fwkt,fawaikuangtu,geleifusi,nanqiang"
+    },
+    {
+     "name": "纳亚菲利",
+     "title": "百裂冥犬",
+     "alias": "Naafiri",
+     "role": "刺客",
+     "roles": [
+      "刺客",
+      "战士"
+     ],
+     "tags": [
+      "官方"
+     ],
+     "kw": "百裂冥犬,纳亚菲利,bailiemingquan,nayafeili"
+    },
+    {
+     "name": "雷恩加尔",
+     "title": "傲之追猎者",
+     "alias": "Rengar",
+     "role": "刺客",
+     "roles": [
+      "刺客",
+      "战士"
+     ],
+     "tags": [
+      "RE"
+     ],
+     "kw": "傲之追猎者,狮子狗,雷恩加尔,szg,leje,azzlz,Rengar,aozhizhuiliezhe,shizigou,leienjiaer"
+    },
+    {
+     "name": "塔莉垭",
+     "title": "岩雀",
+     "alias": "Taliyah",
+     "role": "法师",
+     "roles": [
+      "法师",
+      "辅助"
+     ],
+     "tags": [
+      "X"
+     ],
+     "kw": "岩雀,小鸟,塔莉垭,tly,xn,yq,Taliyah,yanque,xiaoniao,taliya"
+    },
+    {
+     "name": "千珏",
+     "title": "永猎双子",
+     "alias": "Kindred",
+     "role": "射手",
+     "roles": [
+      "射手"
+     ],
+     "tags": [
+      "MIKU"
+     ],
+     "kw": "永猎双子,千珏,Kindred,qj,ylsz,yonglieshuangzi,qianjue"
+    },
+    {
+     "name": "奈德丽",
+     "title": "狂野女猎手",
+     "alias": "Nidalee",
+     "role": "刺客",
+     "roles": [
+      "刺客",
+      "法师"
+     ],
+     "tags": [
+      "RE"
+     ],
+     "kw": "狂野女猎手,奈德丽,豹女,bn,ndl,kynls,Nidalee,kuangyenvlieshou,naideli,baonv"
+    },
+    {
+     "name": "扎克",
+     "title": "生化魔人",
+     "alias": "Zac",
+     "role": "坦克",
+     "roles": [
+      "坦克",
+      "战士"
+     ],
+     "tags": [
+      "MIKU"
+     ],
+     "kw": "生化魔人,扎克,Zac,shenghuamoren,zhake,zk,shmr"
+    },
+    {
+     "name": "魔腾",
+     "title": "永恒梦魇",
+     "alias": "Nocturne",
+     "role": "战士",
+     "roles": [
+      "战士",
+      "刺客"
+     ],
+     "tags": [
+      "X"
+     ],
+     "kw": "永恒梦魇,魔腾,noc,Nocturne,梦魇,my,yhmy,mt,yonghengmengyan,moteng,mengyan"
+    },
+    {
+     "name": "卡兹克",
+     "title": "虚空掠夺者",
+     "alias": "Khazix",
+     "role": "刺客",
+     "roles": [
+      "刺客"
+     ],
+     "tags": [
+      "SP"
+     ],
+     "kw": "虚空掠夺者,螳螂,卡兹克,kzk,tl,xkldz,Khazix,xukonglueduozhe,tanglang,kazike"
+    },
+    {
+     "name": "伊莉丝",
+     "title": "蜘蛛女皇",
+     "alias": "Elise",
+     "role": "刺客",
+     "roles": [
+      "刺客",
+      "法师"
+     ],
+     "tags": [
+      "MIKU"
+     ],
+     "kw": "蜘蛛女皇,伊莉丝,蜘蛛,Elise,zz,zznh,yls,zhizhunvhuang,yilisi,zhizhu"
+    }
+   ]
+  },
+  {
    "pos": "中单",
    "en": "MID",
    "champions": [
@@ -557,248 +799,6 @@ window.OS_DATA = {
       "PT"
      ],
      "kw": "影哨,阿克尚,阿克,阿,yingshao,akeshang,ake,a"
-    }
-   ]
-  },
-  {
-   "pos": "打野",
-   "en": "JG",
-   "champions": [
-    {
-     "name": "赫卡里姆",
-     "title": "战争之影",
-     "alias": "Hecarim",
-     "role": "战士",
-     "roles": [
-      "战士",
-      "坦克"
-     ],
-     "tags": [
-      "官方"
-     ],
-     "kw": "战争之影,赫卡里姆,人马,Hecarim,rm,zzzy,hlkm,zhanzhengzhiying,hekalimu,renma"
-    },
-    {
-     "name": "易",
-     "title": "无极剑圣",
-     "alias": "MasterYi",
-     "role": "战士",
-     "roles": [
-      "战士",
-      "刺客"
-     ],
-     "tags": [
-      "官方"
-     ],
-     "kw": "无极剑圣,易,剑圣,js,y,wjjs,MasterYi,wujijiansheng,yi,jiansheng"
-    },
-    {
-     "name": "卑尔维斯",
-     "title": "虚空女皇",
-     "alias": "Belveth",
-     "role": "战士",
-     "roles": [
-      "战士"
-     ],
-     "tags": [
-      "官方",
-      "MIKU"
-     ],
-     "kw": "虚空女皇,Belveth,卑尔维斯,xukongnvhuang,beierweisi"
-    },
-    {
-     "name": "莉莉娅",
-     "title": "含羞蓓蕾",
-     "alias": "Lillia",
-     "role": "战士",
-     "roles": [
-      "战士",
-      "法师"
-     ],
-     "tags": [
-      "官方"
-     ],
-     "kw": "含羞蓓蕾,莉莉娅,小鹿,lly,hxbl,Lillia,hanxiubeilei,liliya,xiaolu"
-    },
-    {
-     "name": "伊芙琳",
-     "title": "痛苦之拥",
-     "alias": "Evelynn",
-     "role": "刺客",
-     "roles": [
-      "刺客",
-      "法师"
-     ],
-     "tags": [
-      "官方"
-     ],
-     "kw": "痛苦之拥,伊芙琳,寡妇,Evelynn,tongkuzhiyong,yifulin,guafu,gf,tkzy,yfl"
-    },
-    {
-     "name": "卡尔萨斯",
-     "title": "死亡颂唱者",
-     "alias": "Karthus",
-     "role": "法师",
-     "roles": [
-      "法师"
-     ],
-     "tags": [
-      "官方"
-     ],
-     "kw": "死亡颂唱者,卡尔萨斯,死歌,Karthus,sg,kess,swscz,siwangsongchangzhe,kaersasi,sige"
-    },
-    {
-     "name": "李青",
-     "title": "盲僧",
-     "alias": "LeeSin",
-     "role": "战士",
-     "roles": [
-      "战士",
-      "刺客"
-     ],
-     "tags": [
-      "X",
-      "MIKU"
-     ],
-     "kw": "盲僧,瞎子,李青,lq,xz,ms,LeeSin,mangseng,xiazi,liqing"
-    },
-    {
-     "name": "格雷福斯",
-     "title": "法外狂徒",
-     "alias": "Graves",
-     "role": "射手",
-     "roles": [
-      "射手"
-     ],
-     "tags": [
-      "X",
-      "MIKU"
-     ],
-     "kw": "法外狂徒,格雷福斯,男枪,Graves,nq,glfs,fwkt,fawaikuangtu,geleifusi,nanqiang"
-    },
-    {
-     "name": "纳亚菲利",
-     "title": "百裂冥犬",
-     "alias": "Naafiri",
-     "role": "刺客",
-     "roles": [
-      "刺客",
-      "战士"
-     ],
-     "tags": [
-      "官方"
-     ],
-     "kw": "百裂冥犬,纳亚菲利,bailiemingquan,nayafeili"
-    },
-    {
-     "name": "雷恩加尔",
-     "title": "傲之追猎者",
-     "alias": "Rengar",
-     "role": "刺客",
-     "roles": [
-      "刺客",
-      "战士"
-     ],
-     "tags": [
-      "RE"
-     ],
-     "kw": "傲之追猎者,狮子狗,雷恩加尔,szg,leje,azzlz,Rengar,aozhizhuiliezhe,shizigou,leienjiaer"
-    },
-    {
-     "name": "塔莉垭",
-     "title": "岩雀",
-     "alias": "Taliyah",
-     "role": "法师",
-     "roles": [
-      "法师",
-      "辅助"
-     ],
-     "tags": [
-      "X"
-     ],
-     "kw": "岩雀,小鸟,塔莉垭,tly,xn,yq,Taliyah,yanque,xiaoniao,taliya"
-    },
-    {
-     "name": "千珏",
-     "title": "永猎双子",
-     "alias": "Kindred",
-     "role": "射手",
-     "roles": [
-      "射手"
-     ],
-     "tags": [
-      "MIKU"
-     ],
-     "kw": "永猎双子,千珏,Kindred,qj,ylsz,yonglieshuangzi,qianjue"
-    },
-    {
-     "name": "奈德丽",
-     "title": "狂野女猎手",
-     "alias": "Nidalee",
-     "role": "刺客",
-     "roles": [
-      "刺客",
-      "法师"
-     ],
-     "tags": [
-      "RE"
-     ],
-     "kw": "狂野女猎手,奈德丽,豹女,bn,ndl,kynls,Nidalee,kuangyenvlieshou,naideli,baonv"
-    },
-    {
-     "name": "扎克",
-     "title": "生化魔人",
-     "alias": "Zac",
-     "role": "坦克",
-     "roles": [
-      "坦克",
-      "战士"
-     ],
-     "tags": [
-      "MIKU"
-     ],
-     "kw": "生化魔人,扎克,Zac,shenghuamoren,zhake,zk,shmr"
-    },
-    {
-     "name": "魔腾",
-     "title": "永恒梦魇",
-     "alias": "Nocturne",
-     "role": "战士",
-     "roles": [
-      "战士",
-      "刺客"
-     ],
-     "tags": [
-      "X"
-     ],
-     "kw": "永恒梦魇,魔腾,noc,Nocturne,梦魇,my,yhmy,mt,yonghengmengyan,moteng,mengyan"
-    },
-    {
-     "name": "卡兹克",
-     "title": "虚空掠夺者",
-     "alias": "Khazix",
-     "role": "刺客",
-     "roles": [
-      "刺客"
-     ],
-     "tags": [
-      "SP"
-     ],
-     "kw": "虚空掠夺者,螳螂,卡兹克,kzk,tl,xkldz,Khazix,xukonglueduozhe,tanglang,kazike"
-    },
-    {
-     "name": "伊莉丝",
-     "title": "蜘蛛女皇",
-     "alias": "Elise",
-     "role": "刺客",
-     "roles": [
-      "刺客",
-      "法师"
-     ],
-     "tags": [
-      "MIKU"
-     ],
-     "kw": "蜘蛛女皇,伊莉丝,蜘蛛,Elise,zz,zznh,yls,zhizhunvhuang,yilisi,zhizhu"
     }
    ]
   },
