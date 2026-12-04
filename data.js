@@ -1,6 +1,6 @@
 /* OS英雄支持列表 · 数据源：腾讯英雄联盟官方英雄库 */
 window.OS_DATA = {
- "updated": "2026-12-03",
+ "updated": "2026-12-05",
  "positions": [
   {
    "pos": "上单",
@@ -30,7 +30,8 @@ window.OS_DATA = {
       "刺客"
      ],
      "tags": [
-      "官方"
+      "官方",
+      "MIKU"
      ],
      "kw": "永恩,封魔剑魂,ye,fmjh,Yone,yongen,fengmojianhun"
     },
@@ -215,6 +216,19 @@ window.OS_DATA = {
       "MIKU"
      ],
      "kw": "无双剑姬,菲奥娜,剑姬,Fiora,jj,wsjj,fan,wushuangjianji,feiaona,jianji"
+    },
+    {
+     "name": "格温",
+     "title": "灵罗娃娃",
+     "alias": "Gwen",
+     "role": "战士",
+     "roles": [
+      "战士"
+     ],
+     "tags": [
+      "SP"
+     ],
+     "kw": "灵罗娃娃,格温,灵,娃wa,gw,Gw,,lingluowawa,gewen,ling,wa"
     }
    ]
   },
@@ -472,6 +486,20 @@ window.OS_DATA = {
       "MIKU"
      ],
      "kw": "影流之主,劫,j,ylzz,Zed,yingliuzhizhu,jie"
+    },
+    {
+     "name": "斯维因",
+     "title": "诺克萨斯统领",
+     "alias": "Swain",
+     "role": "法师",
+     "roles": [
+      "法师",
+      "辅助"
+     ],
+     "tags": [
+      "SP"
+     ],
+     "kw": "诺克萨斯统领,乌鸦,斯维因,swy,wy,nksstl,Swain,nuokesasitongling,wuya,siweiyin"
     }
    ]
   },
@@ -572,7 +600,8 @@ window.OS_DATA = {
       "刺客"
      ],
      "tags": [
-      "X"
+      "X",
+      "MIKU"
      ],
      "kw": "盲僧,瞎子,李青,lq,xz,ms,LeeSin,mangseng,xiazi,liqing"
     },
@@ -585,7 +614,8 @@ window.OS_DATA = {
       "射手"
      ],
      "tags": [
-      "X"
+      "X",
+      "MIKU"
      ],
      "kw": "法外狂徒,格雷福斯,男枪,Graves,nq,glfs,fwkt,fawaikuangtu,geleifusi,nanqiang"
     },
@@ -685,6 +715,33 @@ window.OS_DATA = {
       "X"
      ],
      "kw": "永恒梦魇,魔腾,noc,Nocturne,梦魇,my,yhmy,mt,yonghengmengyan,moteng,mengyan"
+    },
+    {
+     "name": "卡兹克",
+     "title": "虚空掠夺者",
+     "alias": "Khazix",
+     "role": "刺客",
+     "roles": [
+      "刺客"
+     ],
+     "tags": [
+      "SP"
+     ],
+     "kw": "虚空掠夺者,螳螂,卡兹克,kzk,tl,xkldz,Khazix,xukonglueduozhe,tanglang,kazike"
+    },
+    {
+     "name": "伊莉丝",
+     "title": "蜘蛛女皇",
+     "alias": "Elise",
+     "role": "刺客",
+     "roles": [
+      "刺客",
+      "法师"
+     ],
+     "tags": [
+      "MIKU"
+     ],
+     "kw": "蜘蛛女皇,伊莉丝,蜘蛛,Elise,zz,zznh,yls,zhizhunvhuang,yilisi,zhizhu"
     }
    ]
   },
@@ -729,7 +786,8 @@ window.OS_DATA = {
       "法师"
      ],
      "tags": [
-      "官方"
+      "官方",
+      "SP"
      ],
      "kw": "英勇投弹手,库奇,飞机,Corki,yingyongtoudanshou,kuqi,feiji,fj,kq,yytds"
     },
@@ -1004,7 +1062,8 @@ window.OS_DATA = {
       "法师"
      ],
      "tags": [
-      "RE"
+      "RE",
+      "SP"
      ],
      "kw": "戏命师,烬,Jhin,j,xms,ximingshi,jin"
     },
