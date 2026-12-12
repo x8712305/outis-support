@@ -60,7 +60,8 @@ window.OS_DATA = {
      ],
      "tags": [
       "官方",
-      "MIKU"
+      "MIKU",
+      "SP"
      ],
      "kw": "刀锋舞者,艾瑞莉娅,女刀,女刀锋,Irelia,nd,ndf,dfwz,arly,daofengwuzhe,airuiliya,nvdao,nvdaofeng"
     },
@@ -285,6 +286,20 @@ window.OS_DATA = {
       "MIKU"
      ],
      "kw": "亚恒,不落魔锋,yaheng,bulamofeng"
+    },
+    {
+     "name": "特朗德尔",
+     "title": "巨魔之王",
+     "alias": "Trundle",
+     "role": "战士",
+     "roles": [
+      "战士",
+      "坦克"
+     ],
+     "tags": [
+      "SP"
+     ],
+     "kw": "巨魔之王,巨魔,特朗德尔,Trundle,jm,jmzw,tlde,jumozhiwang,jumo,telangdeer"
     }
    ]
   },
@@ -742,7 +757,8 @@ window.OS_DATA = {
       "射手"
      ],
      "tags": [
-      "MIKU"
+      "MIKU",
+      "SP"
      ],
      "kw": "沙漠皇帝,阿兹尔,沙皇,Azir,shamohuangdi,azier,shahuang,smhd,aze,sh"
     },
@@ -810,7 +826,8 @@ window.OS_DATA = {
       "法师"
      ],
      "tags": [
-      "MIKU"
+      "MIKU",
+      "SP"
      ],
      "kw": "不祥之刃,卡特琳娜,卡特,kt,ktln,bxzr,不详,bx,Katarina,buxiangzhiren,katelinna,kate,buxiang"
     },
@@ -897,7 +914,8 @@ window.OS_DATA = {
      ],
      "tags": [
       "X",
-      "MIKU"
+      "MIKU",
+      "SP"
      ],
      "kw": "皮城女警,凯特琳,女警,皮城,Caitlyn,pichengnvjing,kaitelin,nvjing,picheng,pc,nj,pcnj,ctl"
     },
@@ -1375,7 +1393,8 @@ window.OS_DATA = {
       "法师"
      ],
      "tags": [
-      "MIKU"
+      "MIKU",
+      "SP"
      ],
      "kw": "魔法猫咪,猫,猫咪,悠米,cat,m,mm,mfmm,ym,Yuumi,mofamaomi,mao,maomi,youmi"
     }
