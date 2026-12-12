@@ -1,6 +1,6 @@
 /* OS英雄支持列表 · 数据源：腾讯英雄联盟官方英雄库 */
 window.OS_DATA = {
- "updated": "2026-12-05",
+ "updated": "2026-12-12",
  "positions": [
   {
    "pos": "上单",
@@ -101,7 +101,8 @@ window.OS_DATA = {
       "战士"
      ],
      "tags": [
-      "官方"
+      "官方",
+      "MIKU"
      ],
      "kw": "剑魔,亚托克斯,暗裔剑魔,jianmo,yatuokesi,anyijianmo,Aatrox,jm,ayjm,ytks"
     },
@@ -258,6 +259,32 @@ window.OS_DATA = {
       "PT"
      ],
      "kw": "齐天大圣,孙悟空,MonkeyKing,猴子,hz,qtds,swk,qitiandasheng,sunwukong,houzi"
+    },
+    {
+     "name": "普朗克",
+     "title": "海洋之灾",
+     "alias": "Gangplank",
+     "role": "战士",
+     "roles": [
+      "战士"
+     ],
+     "tags": [
+      "MIKU"
+     ],
+     "kw": "海洋之灾,普朗克,船长,plk,cz,hyzz,Gangplank,haiyangzhizai,pulangke,chuanzhang"
+    },
+    {
+     "name": "亚恒",
+     "title": "不落魔锋",
+     "alias": "Zaahen",
+     "role": "战士",
+     "roles": [
+      "战士"
+     ],
+     "tags": [
+      "MIKU"
+     ],
+     "kw": "亚恒,不落魔锋,yaheng,bulamofeng"
     }
    ]
   },
@@ -686,7 +713,8 @@ window.OS_DATA = {
       "战士"
      ],
      "tags": [
-      "X"
+      "X",
+      "MIKU"
      ],
      "kw": "猩红收割者,吸血鬼,弗拉基米尔,fljme,xxg,xhsgz,Vladimir,xinghongshougezhe,xixiegui,fulajimier"
     },
@@ -799,6 +827,45 @@ window.OS_DATA = {
       "PT"
      ],
      "kw": "影哨,阿克尚,阿克,阿,yingshao,akeshang,ake,a"
+    },
+    {
+     "name": "阿卡丽",
+     "title": "离群之刺",
+     "alias": "Akali",
+     "role": "刺客",
+     "roles": [
+      "刺客"
+     ],
+     "tags": [
+      "MIKU"
+     ],
+     "kw": "阿卡丽,离群之刺,akali,liqunzhici,akl,lqzc"
+    },
+    {
+     "name": "辛德拉",
+     "title": "暗黑元首",
+     "alias": "Syndra",
+     "role": "法师",
+     "roles": [
+      "法师"
+     ],
+     "tags": [
+      "MIKU"
+     ],
+     "kw": "暗黑元首,球女,辛德拉,qn,xdl,ahyy,Syndra,anheiyuanshou,qiunv,xindela"
+    },
+    {
+     "name": "泰隆",
+     "title": "刀锋之影",
+     "alias": "Talon",
+     "role": "刺客",
+     "roles": [
+      "刺客"
+     ],
+     "tags": [
+      "MIKU"
+     ],
+     "kw": "刀锋之影,男刀,泰隆,tl,nd,dfzy,Talon,daofengzhiying,nandao,tailong"
     }
    ]
   },
@@ -829,7 +896,8 @@ window.OS_DATA = {
       "射手"
      ],
      "tags": [
-      "X"
+      "X",
+      "MIKU"
      ],
      "kw": "皮城女警,凯特琳,女警,皮城,Caitlyn,pichengnvjing,kaitelin,nvjing,picheng,pc,nj,pcnj,ctl"
     },
@@ -892,7 +960,8 @@ window.OS_DATA = {
       "官方",
       "RE",
       "SP",
-      "PT"
+      "PT",
+      "MIKU"
      ],
      "kw": "探险家,伊泽瑞尔,ez,Ezreal,tanxianjia,yizeruier,txj,yzrr"
     },
@@ -934,7 +1003,8 @@ window.OS_DATA = {
      ],
      "tags": [
       "官方",
-      "SP"
+      "SP",
+      "MIKU"
      ],
      "kw": "战争女神,轮子妈,希维尔,lzm,xwe,zzns,Sivir,zhanzhengnvshen,lunzima,xiweier"
     },
@@ -947,7 +1017,8 @@ window.OS_DATA = {
       "射手"
      ],
      "tags": [
-      "官方"
+      "官方",
+      "MIKU"
      ],
      "kw": "逆羽,霞,x,ny,Xayah,niyu,xia"
     },
@@ -1123,7 +1194,8 @@ window.OS_DATA = {
      ],
      "tags": [
       "RE",
-      "SP"
+      "SP",
+      "MIKU"
      ],
      "kw": "戏命师,烬,Jhin,j,xms,ximingshi,jin"
     },
@@ -1136,7 +1208,8 @@ window.OS_DATA = {
       "射手"
      ],
      "tags": [
-      "RE"
+      "RE",
+      "MIKU"
      ],
      "kw": "荣耀行刑官,德莱文,Draven,rongyaoxingxingguan,delaiwen,ryxxg,dlw"
     },
@@ -1150,7 +1223,8 @@ window.OS_DATA = {
       "刺客"
      ],
      "tags": [
-      "官方"
+      "官方",
+      "MIKU"
      ],
      "kw": "尼菈,不羁之悦,Nilah,nila,bujizhiyue"
     }
@@ -1290,6 +1364,20 @@ window.OS_DATA = {
       "PT"
      ],
      "kw": "明烛,米利欧,mingzhu,miliou"
+    },
+    {
+     "name": "悠米",
+     "title": "魔法猫咪",
+     "alias": "Yuumi",
+     "role": "辅助",
+     "roles": [
+      "辅助",
+      "法师"
+     ],
+     "tags": [
+      "MIKU"
+     ],
+     "kw": "魔法猫咪,猫,猫咪,悠米,cat,m,mm,mfmm,ym,Yuumi,mofamaomi,mao,maomi,youmi"
     }
    ]
   }
